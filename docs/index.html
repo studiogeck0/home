@@ -4,12 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Studio Gecko — Adapt. Evolve. Create.</title>
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <meta name="description" content="Independent game development studio crafting playful, tactile PC and console experiences in Unity. Adapt. Evolve. Create.">
+    <meta name="theme-color" content="#121212">
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="canonical" href="https://gecko.stdio.cfd/">
+    <link rel="preload" as="image" href="./res/hero_poster.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GHVS7DKKHF"></script>
@@ -35,17 +40,66 @@
     <meta name="twitter:image" content="https://gecko.stdio.cfd/res/og_image.png">
 
     <style>
-        /* --- 기본 설정 --- */
+        /* --- Design Tokens --- */
         :root {
             --primary-bg: #121212;
+            --hero-bg: #0e0e10;
+            --header-bg: rgba(14, 14, 16, 0.96);
             --surface-bg: #1a1a1a;
-            --border-color: #2a2a2a;
+            --surface-subtle: rgba(26, 26, 26, 0.6);
+            --surface-elevated: #222222;
+            --surface-fallback: #181818;
+            --surface-tint: rgba(255, 255, 255, 0.06);
+            --surface-media: #ffffff;
+            --border-color: #2c2c2c;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-media: rgba(255, 255, 255, 0.16);
+            --border-hover: rgba(255, 255, 255, 0.2);
+            --border-dashed: rgba(255, 255, 255, 0.28);
+            --border-strong: rgba(255, 255, 255, 0.34);
             --text-main: #ffffff;
-            --text-muted: #a8a8a8;
+            --text-soft: #e6e6e6;
+            --text-muted: #b0b0b0;
+            --text-subtle: #969696;
+            --divider-sep: #5a5a5a;
+            --scrollbar-thumb: #4a4a4a;
+            --scrollbar-thumb-hover: #666666;
+            --backdrop-scrim: rgba(0, 0, 0, 0.78);
             --accent: #E3C565;
+            --accent-hover: #f0d77d;
+            --accent-ink: #121212;
+            --accent-ink-muted: #2e260c;
+            --accent-soft: rgba(227, 197, 101, 0.1);
+            --accent-border: rgba(227, 197, 101, 0.38);
+            --hero-glow: rgba(227, 197, 101, 0.1);
+            --hero-glow-end: rgba(18, 18, 18, 0);
             --steam: #66c0f4;
+            --steam-soft: rgba(102, 192, 244, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 999px;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-logo: 0 2px 10px rgba(0, 0, 0, 0.35);
+            --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.6);
+            --shadow-media: 0 28px 64px rgba(0, 0, 0, 0.65);
+            --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.7);
+            --shadow-btn: 0 8px 22px rgba(0, 0, 0, 0.4);
+            --shadow-btn-hover: 0 12px 28px rgba(0, 0, 0, 0.48);
+            --shadow-cta-gold: 0 12px 30px rgba(0, 0, 0, 0.25);
+            --shadow-cta-gold-hover: 0 16px 34px rgba(0, 0, 0, 0.32);
+            --text-display: clamp(2.85rem, 6.8vw, 5.45rem);
+            --text-section: clamp(1.85rem, 3.6vw, 2.65rem);
+            --text-title: clamp(1.45rem, 2.5vw, 2.05rem);
+            --text-heading: 1.125rem;
+            --text-lead: clamp(1.0625rem, 1.45vw, 1.1875rem);
+            --text-body: 1rem;
+            --text-ui: 0.9375rem;
+            --text-sm: 0.875rem;
+            --text-label: 0.75rem;
         }
 
+        /* --- Base & Browser Surfaces --- */
         * {
             margin: 0;
             padding: 0;
@@ -54,26 +108,119 @@
 
         html {
             scroll-behavior: smooth;
+            color-scheme: dark;
+            scrollbar-color: var(--scrollbar-thumb) var(--primary-bg);
+            scrollbar-width: thin;
+            scrollbar-gutter: stable;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border: 2px solid var(--primary-bg);
+            border-radius: var(--radius-pill);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--primary-bg);
         }
 
         body {
-            font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+            font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
             background-color: var(--primary-bg);
             color: var(--text-main);
-            line-height: 1.6;
+            font-size: var(--text-body);
+            line-height: 1.68;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            overflow-x: clip;
+        }
+
+        h1, h2, h3 {
+            text-wrap: balance;
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            text-wrap: pretty;
+            overflow-wrap: break-word;
         }
 
         a {
             text-decoration: none;
             color: inherit;
-            transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
         }
 
-        /* --- 유틸리티 --- */
+        button {
+            font: inherit;
+            color: inherit;
+        }
+
+        svg.icon {
+            width: 1em;
+            height: 1em;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* --- Skip Link & SR Helper --- */
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            inset-inline-start: 12px;
+            z-index: 3000;
+            padding: 10px 16px;
+            background: var(--accent);
+            color: var(--primary-bg);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            transform: translateY(-200%);
+            transition: transform 0.2s var(--ease-out);
+        }
+
+        .skip-link:focus-visible {
+            transform: translateY(0);
+            outline-color: var(--text-main);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* --- Utilities --- */
         .container {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding-inline: 24px;
         }
 
         .text-accent {
@@ -81,279 +228,427 @@
         }
 
         section {
-            scroll-margin-top: 72px;
+            scroll-margin-top: 24px;
+            contain: layout style;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px 32px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .section-title {
-            text-align: center;
-            font-size: 2rem;
+            font-size: var(--text-section);
             font-weight: 900;
-            margin-bottom: 16px;
             color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: -0.015em;
+            line-height: 1.05;
         }
 
         .section-subtitle {
-            text-align: center;
             color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 300;
-            max-width: 640px;
-            margin: 0 auto 52px;
+            font-size: var(--text-body);
+            font-weight: 400;
+            max-width: 50ch;
+            line-height: 1.65;
+            letter-spacing: 0.005em;
         }
 
-        /* --- 헤더 & 네비게이션 --- */
+        /* --- Header & Navigation --- */
         header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
+            position: relative;
             z-index: 1000;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 24px 24px;
+            padding-block: 18px;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
         .logo {
-            font-size: 1.35rem;
+            font-size: var(--text-heading);
             font-weight: 900;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 12px;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            min-width: 0;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--surface-media);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-logo);
         }
 
         .logo-icon {
-            height: 36px;
-            width: auto;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
+            display: block;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
             gap: 28px;
-            font-size: 0.85rem;
+            font-size: 0.8125rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.08em;
+            flex-wrap: wrap;
         }
 
         .nav-links a {
-            color: rgba(255, 255, 255, 0.85);
+            color: var(--text-soft);
+            padding: 6px 2px;
+            position: relative;
         }
 
-        .nav-links a:hover {
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            bottom: 0;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.22s var(--ease-out);
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
             color: var(--accent);
         }
 
-        /* --- 히어로 섹션 --- */
+        .nav-links a:hover::after,
+        .nav-links a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        /* --- Hero Section --- */
         .hero {
-            height: 62vh;
-            min-height: 440px;
-            display: flex;
+            position: relative;
+            background:
+                radial-gradient(ellipse 56% 68% at 82% 46%, var(--hero-glow) 0%, var(--hero-glow-end) 72%),
+                linear-gradient(to bottom, var(--hero-bg) 0%, var(--primary-bg) 100%);
+            padding-block: clamp(64px, 9vw, 112px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.95fr);
+            gap: 48px 56px;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            background: #000;
-            overflow: hidden;
         }
 
-        .hero-bg-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.55);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            padding: 20px;
+        .hero-copy {
+            min-width: 0;
         }
 
         .hero h1 {
-            font-size: 4rem;
+            font-size: var(--text-display);
             font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 18px;
+            line-height: 0.95;
+            margin-bottom: 28px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
         }
 
-        .hero p {
-            font-size: 1.1rem;
-            color: #e0e0e0;
-            max-width: 620px;
-            margin: 0 auto;
-            font-weight: 300;
+        .hero h1 .hero-word {
+            display: block;
         }
 
-        /* --- 게임 리스트 --- */
+        .hero h1 .hero-word-accent {
+            color: var(--accent);
+        }
+
+        .hero-lead {
+            font-size: var(--text-lead);
+            color: var(--text-muted);
+            max-width: 44ch;
+            font-weight: 400;
+            line-height: 1.62;
+            letter-spacing: 0.005em;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .hero-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 12px 26px;
+            border-radius: var(--radius-sm);
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 700;
+            font-size: var(--text-ui);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .hero-cta-primary > span,
+        .hero-cta-secondary > span,
+        .btn-store > span:not(.sr-only) {
+            display: block;
+            text-box: trim-both cap alphabetic;
+        }
+
+        .hero-cta-primary:hover,
+        .hero-cta-primary:focus-visible {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn-hover);
+        }
+
+        .hero-cta-primary:active {
+            transform: translateY(0);
+        }
+
+        .hero-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 22px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: var(--text-ui);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .hero-cta-secondary:hover,
+        .hero-cta-secondary:focus-visible {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .hero-media {
+            display: flex;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .hero-media-frame {
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 16 / 9;
+            background: var(--surface-media);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-media);
+            box-shadow: var(--shadow-media);
+        }
+
+        .hero-video,
+        .hero-fallback-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: var(--surface-media);
+        }
+
+        /* --- Games Section (Flagship Split Showcase) --- */
         .games-section {
-            padding: 90px 0 70px;
-        }
-
-        .game-card-wrapper {
-            max-width: 680px;
-            margin: 0 auto;
+            padding-block: clamp(72px, 8vw, 108px);
         }
 
         .game-card {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1232 / 706;
-            border-radius: 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
-            background: #222;
-            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
         }
 
         .game-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
         }
 
-        .game-visual {
+        .game-visual-link {
+            display: block;
+            position: relative;
+            background: var(--surface-fallback);
+            overflow: hidden;
             width: 100%;
             height: 100%;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            transition: transform 0.5s ease;
+            min-width: 0;
         }
 
-        .game-card:hover .game-visual {
+        .game-visual-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            transition: transform 0.5s var(--ease-out);
+        }
+
+        .game-card:hover .game-visual-img {
             transform: scale(1.03);
         }
 
-        .card-link-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .game-info-layer {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 60%, transparent);
-            padding: 28px 26px 22px;
+        .game-body {
+            padding: 30px 34px;
             display: flex;
+            flex-direction: column;
             justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 15px;
-            pointer-events: none;
+            gap: 20px;
+            border-inline-start: 1px solid var(--border-subtle);
+            min-width: 0;
         }
 
-        .info-text .genre {
-            color: var(--accent);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
+        .game-header {
+            min-width: 0;
         }
 
-        .info-text h3 {
-            font-size: 1.75rem;
+        .game-title-group {
+            min-width: 0;
+        }
+
+        .game-title-group h3 {
+            font-size: var(--text-title);
             font-weight: 900;
-            color: #fff;
-            line-height: 1.2;
+            color: var(--text-main);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
         }
 
-        .store-buttons {
+        .game-tags {
             display: flex;
-            gap: 10px;
-            pointer-events: auto;
-            position: relative;
-            z-index: 2;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .game-genre {
+            font-size: var(--text-label);
+            font-weight: 700;
+            color: var(--text-soft);
+            background: var(--surface-tint);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 11px;
+            border-radius: var(--radius-pill);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            max-width: 100%;
+        }
+
+        .game-release-badge {
+            font-size: var(--text-label);
+            font-weight: 700;
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+            background: var(--accent-soft);
+            padding: 5px 11px;
+            border-radius: var(--radius-pill);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-variant-numeric: tabular-nums;
+            max-width: 100%;
+        }
+
+        .game-desc {
+            margin-top: 18px;
+            color: var(--text-muted);
+            font-size: var(--text-body);
+            font-weight: 400;
+            line-height: 1.65;
+            letter-spacing: 0.005em;
+            max-width: 46ch;
+        }
+
+        .game-action {
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
         }
 
         .btn-store {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 0.88rem;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            width: 100%;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-size: var(--text-ui);
             font-weight: 700;
-            color: #fff;
-            background-color: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-main);
+            background-color: var(--surface-elevated);
+            border: 1px solid var(--border-strong);
+            max-width: 100%;
+            text-align: center;
         }
 
-        .btn-store:hover {
-            background-color: #262626;
-            border-color: #fff;
+        .btn-store svg.icon {
+            font-size: 1.15rem;
         }
 
-        .btn-steam:hover {
+        .btn-steam:hover,
+        .btn-steam:focus-visible {
+            background-color: var(--steam-soft);
             border-color: var(--steam);
             color: var(--steam);
+            box-shadow: var(--shadow-btn);
         }
 
-        .game-meta {
-            margin-top: 20px;
-            padding: 20px 24px;
-            background: var(--surface-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
+        .btn-steam:active {
+            transform: translateY(1px);
         }
 
-        .game-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 300;
-            flex: 1 1 360px;
-        }
-
-        .game-release-badge {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--accent);
-            border: 1px solid rgba(227, 197, 101, 0.4);
-            background: rgba(227, 197, 101, 0.08);
-            padding: 6px 12px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        /* --- About 섹션 --- */
+        /* --- About Section --- */
         .about-section {
-            padding: 80px 0;
+            padding-block: clamp(72px, 8vw, 100px);
             background: var(--surface-bg);
             border-top: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
@@ -361,248 +656,573 @@
 
         .about-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 40px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 32px;
         }
 
-        .about-card {
-            background: var(--primary-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 28px 24px;
-            text-align: center;
+        .about-item {
+            padding-top: 24px;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: start;
+            min-width: 0;
+            transition: border-color 0.25s var(--ease-out);
         }
 
-        .about-card i {
-            font-size: 1.6rem;
+        .about-item:hover {
+            border-top-color: var(--accent);
+        }
+
+        .about-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
             color: var(--accent);
-            margin-bottom: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            flex-shrink: 0;
         }
 
-        .about-card h3 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 8px;
+        .about-item h3 {
+            font-size: var(--text-heading);
+            font-weight: 900;
+            margin-bottom: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            color: var(--text-main);
         }
 
-        .about-card p {
+        .about-item p {
             color: var(--text-muted);
-            font-size: 0.88rem;
-            font-weight: 300;
+            font-size: var(--text-body);
+            font-weight: 400;
+            line-height: 1.65;
+            letter-spacing: 0.005em;
+            max-width: 36ch;
         }
 
-        /* --- Platforms 섹션 --- */
+        /* --- Platforms Section --- */
         .platforms-section {
-            padding: 80px 0;
+            padding-block: clamp(72px, 8vw, 100px);
         }
 
         .platform-grid {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .platform-badge {
-            min-width: 190px;
-            padding: 18px 24px;
+            min-height: 76px;
+            max-width: 100%;
+            padding: 20px 24px;
             background: var(--surface-bg);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            font-size: 0.92rem;
+            justify-content: flex-start;
+            gap: 14px;
+            font-size: var(--text-ui);
             font-weight: 700;
-            color: #e8e8e8;
+            letter-spacing: 0.01em;
+            color: var(--text-main);
+            text-align: start;
+            overflow-wrap: break-word;
+            min-width: 0;
         }
 
-        .platform-badge i {
+        .platform-badge svg.icon {
             color: var(--accent);
-            font-size: 1.2rem;
+            font-size: 1.45rem;
         }
 
         .platform-badge.subtle {
             color: var(--text-muted);
             border-style: dashed;
+            border-color: var(--border-dashed);
+            background: var(--surface-subtle);
         }
 
-        /* --- Contact 섹션 --- */
+        /* --- Contact Section (Full-Conviction Gold Closing Band) --- */
         .contact-section {
-            padding: 80px 0;
-            background: var(--surface-bg);
-            border-top: 1px solid var(--border-color);
-            text-align: center;
+            padding-block: clamp(68px, 7.5vw, 96px);
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .contact-band {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px 48px;
+            flex-wrap: wrap;
+        }
+
+        .contact-copy {
+            flex: 1 1 360px;
+            min-width: 0;
+        }
+
+        .contact-section .section-title {
+            color: var(--accent-ink);
+            margin-bottom: 12px;
+        }
+
+        .contact-lead {
+            color: var(--accent-ink-muted);
+            font-size: var(--text-body);
+            font-weight: 500;
+            max-width: 48ch;
+            line-height: 1.58;
+        }
+
+        .contact-note {
+            margin-top: 10px;
+            font-size: var(--text-sm);
+            color: var(--accent-ink-muted);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
         }
 
         .contact-cta {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            padding: 14px 28px;
-            border-radius: 8px;
-            background: var(--accent);
-            color: #121212;
+            min-height: 56px;
+            max-width: 100%;
+            padding: 16px 32px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-ink);
+            color: var(--text-main);
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: var(--text-ui);
+            box-shadow: var(--shadow-cta-gold);
+            overflow-wrap: anywhere;
+            text-align: center;
+            flex-shrink: 0;
         }
 
-        .contact-cta:hover {
-            background: #f0d77d;
+        .contact-cta svg.icon {
+            font-size: 1.1rem;
+            color: var(--accent);
         }
 
-        .contact-note {
-            margin-top: 16px;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            font-weight: 300;
+        .contact-cta:hover,
+        .contact-cta:focus-visible {
+            background: var(--surface-elevated);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-cta-gold-hover);
+            outline-color: var(--accent-ink);
         }
 
-        /* --- 푸터 --- */
+        .contact-cta:active {
+            transform: translateY(0);
+        }
+
+        /* --- Footer --- */
         footer {
             text-align: center;
-            padding: 40px 0;
-            color: #777;
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border-color);
+            padding: 36px 0 40px;
+            color: var(--text-subtle);
+            font-size: var(--text-sm);
+            font-weight: 400;
             background: var(--primary-bg);
+            font-variant-numeric: tabular-nums;
         }
 
         .footer-links {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            align-items: center;
+            gap: 16px;
             margin-bottom: 12px;
             flex-wrap: wrap;
         }
 
-        .footer-links a {
-            color: #999;
+        .footer-links a,
+        .footer-link-btn {
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            padding: 4px 2px;
+            cursor: pointer;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            text-decoration: none;
+            text-underline-offset: 4px;
+            overflow-wrap: anywhere;
+            transition: color 0.2s var(--ease-out);
         }
 
-        .footer-links a:hover {
+        .footer-links a:hover,
+        .footer-links a:focus-visible,
+        .footer-link-btn:hover,
+        .footer-link-btn:focus-visible {
             color: var(--accent);
+            text-decoration: underline;
         }
 
-        /* --- Privacy Policy 모달 --- */
+        .footer-sep {
+            color: var(--divider-sep);
+            user-select: none;
+        }
+
+        .noscript-note {
+            max-width: 56ch;
+            margin: 12px auto 0;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        /* --- Privacy Policy Modal --- */
         .modal-overlay {
-            display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
+            background: var(--backdrop-scrim);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             z-index: 2000;
+            display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.22s var(--ease-out), visibility 0.22s var(--ease-out);
         }
 
         .modal-overlay.open {
-            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
         }
 
         .modal-box {
             background: var(--surface-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            max-width: 640px;
+            border-radius: var(--radius-lg);
+            max-width: 620px;
             width: 100%;
-            max-height: 80vh;
+            max-height: 82vh;
+            max-height: 82dvh;
             overflow-y: auto;
+            overscroll-behavior: contain;
             padding: 32px;
             position: relative;
-            text-align: left;
+            text-align: start;
+            box-shadow: var(--shadow-modal);
+            transform: translateY(12px) scale(0.985);
+            transition: transform 0.26s var(--ease-out);
+            min-width: 0;
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: translateY(0) scale(1);
         }
 
         .modal-close {
             position: absolute;
-            top: 16px;
-            right: 20px;
-            background: none;
-            border: none;
+            top: 14px;
+            inset-inline-end: 14px;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
             color: var(--text-muted);
             font-size: 1.5rem;
+            line-height: 1;
             cursor: pointer;
+            transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
         }
 
-        .modal-close:hover {
+        .modal-close:hover,
+        .modal-close:focus-visible {
             color: var(--accent);
+            background: var(--surface-tint);
+            border-color: var(--border-subtle);
         }
 
         .modal-box h2 {
-            font-size: 1.4rem;
+            font-size: clamp(1.35rem, 2vw, 1.5rem);
+            font-weight: 900;
             color: var(--accent);
             margin-bottom: 6px;
+            padding-inline-end: 44px;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
         }
 
         .modal-box .updated {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
+            font-size: var(--text-sm);
+            color: var(--text-subtle);
+            margin-bottom: 22px;
+            font-variant-numeric: tabular-nums;
         }
 
         .modal-box h3 {
-            font-size: 0.95rem;
-            color: #fff;
-            margin: 18px 0 6px;
+            font-size: var(--text-body);
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 22px 0 6px;
+            line-height: 1.3;
+            font-variant-numeric: tabular-nums;
         }
 
         .modal-box p {
-            font-size: 0.88rem;
+            font-size: var(--text-body);
             color: var(--text-muted);
-            font-weight: 300;
-            line-height: 1.65;
+            font-weight: 400;
+            line-height: 1.68;
+            letter-spacing: 0.005em;
+            max-width: 60ch;
+            overflow-wrap: break-word;
         }
 
-        /* --- 모바일 대응 --- */
-        @media (max-width: 768px) {
-            .header-inner {
-                flex-direction: column;
-                gap: 14px;
-                padding: 18px 20px;
+        .modal-box p a {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .modal-box p a:hover,
+        .modal-box p a:focus-visible {
+            color: var(--accent-hover);
+        }
+
+        /* --- Tablet & Mobile Responsive --- */
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
-            .nav-links {
-                gap: 16px;
-                font-size: 0.78rem;
+
+            .hero-media {
+                order: -1;
+                justify-content: flex-start;
             }
-            .hero h1 {
-                font-size: 2.5rem;
+
+            .hero-media-frame {
+                max-width: 380px;
             }
-            .hero p {
-                font-size: 0.95rem;
-            }
-            .game-info-layer {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .info-text h3 {
-                font-size: 1.45rem;
-            }
-            .store-buttons {
-                width: 100%;
-            }
-            .btn-store {
-                flex: 1;
-                justify-content: center;
-            }
-            .about-grid {
+
+            .game-card {
                 grid-template-columns: 1fr;
             }
+
+            .game-visual-link {
+                aspect-ratio: 616 / 353;
+                height: auto;
+            }
+
+            .game-body {
+                border-inline-start: none;
+                border-top: 1px solid var(--border-subtle);
+                padding: 28px;
+            }
+
+            .about-grid,
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding-inline: 20px;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                gap: 6px;
+                padding-block: 14px 8px;
+            }
+
+            .nav-links {
+                gap: 0 10px;
+                font-size: var(--text-label);
+                justify-content: center;
+            }
+
+            .nav-links a {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                padding-inline: 4px;
+            }
+
+            .hero {
+                padding-block: 44px 56px;
+            }
+
+            .hero-media {
+                justify-content: center;
+            }
+
+            .hero-media-frame {
+                border-radius: var(--radius-md);
+                max-width: 340px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.45rem, 11.5vw, 3.6rem);
+                margin-bottom: 20px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .section-header {
+                margin-bottom: 28px;
+                padding-bottom: 16px;
+            }
+
+            .game-body {
+                padding: 22px 20px;
+                gap: 20px;
+            }
+
             .platform-badge {
+                min-height: 64px;
+            }
+
+            .contact-cta {
                 width: 100%;
+                padding: 15px 20px;
+                font-size: var(--text-ui);
+            }
+
+            .modal-box {
+                padding: 24px 20px;
+            }
+
+            .footer-links {
+                gap: 4px 12px;
+                margin-bottom: 8px;
+            }
+
+            .footer-links a,
+            .footer-link-btn {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                padding-inline: 6px;
+            }
+
+            .modal-close {
+                width: 44px;
+                height: 44px;
+                top: 10px;
+                inset-inline-end: 10px;
+            }
+        }
+
+        /* --- Reduced Motion --- */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .skip-link,
+            .nav-links a::after,
+            .game-card,
+            .game-visual-img,
+            .modal-box,
+            .btn-store,
+            .hero-cta-primary,
+            .hero-cta-secondary,
+            .contact-cta {
+                transition-property: color, background-color, border-color, opacity;
+                transition-duration: 0.15s;
+            }
+
+            .nav-links a::after {
+                transform: none;
+                opacity: 0;
+            }
+
+            .nav-links a:hover::after,
+            .nav-links a:focus-visible::after {
+                opacity: 1;
+            }
+
+            .modal-box {
+                transform: none;
+            }
+
+            .game-card:hover,
+            .game-card:hover .game-visual-img,
+            .hero-cta-primary:hover,
+            .hero-cta-primary:active,
+            .contact-cta:hover,
+            .contact-cta:active,
+            .btn-steam:active {
+                transform: none;
+            }
+        }
+
+        /* --- High Contrast / Forced Colors --- */
+        @media (forced-colors: active) {
+            .game-card,
+            .game-genre,
+            .game-release-badge,
+            .about-icon,
+            .platform-badge,
+            .btn-store,
+            .hero-cta-primary,
+            .hero-cta-secondary,
+            .contact-cta,
+            .modal-box,
+            .modal-close {
+                border: 1px solid CanvasText;
+            }
+
+            .platform-badge.subtle {
+                border-style: dashed;
+            }
+
+            .logo-mark,
+            .hero-media-frame {
+                forced-color-adjust: none;
+            }
+
+            :focus-visible {
+                outline: 2px solid Highlight;
             }
         }
     </style>
 </head>
 <body>
 
-<header>
+<a href="#main" class="skip-link" id="skip-link">Skip to main content</a>
+
+<header id="site-header">
     <div class="container header-inner">
         <a href="#" class="logo">
-            <img src="./res/logo.png" alt="Studio Gecko Logo" class="logo-icon">
+            <span class="logo-mark" aria-hidden="true">
+                <img src="./res/logo-96.png" alt="" width="32" height="32" decoding="async" class="logo-icon">
+            </span>
             <span>STUDIO GECKO</span>
         </a>
         <nav class="nav-links" aria-label="Main Navigation">
@@ -614,126 +1234,193 @@
     </div>
 </header>
 
-<section class="hero">
-    <div class="hero-overlay"></div>
-    <video autoplay muted loop playsinline class="hero-bg-video">
-        <source src="./res/hero_video.mp4" type="video/mp4">
-        Your browser does not support the video.
-    </video>
-
-    <div class="hero-content">
-        <h1>Adapt. Evolve. Create.</h1>
-        <p>An independent game studio crafting tactile and memorable experiences for PC and consoles.</p>
-    </div>
-</section>
-
-<section id="games" class="games-section container">
-    <h2 class="section-title">Our Games</h2>
-    <p class="section-subtitle">Focused, replayable indie titles built with tight physics and approachable design.</p>
-
-    <div class="game-card-wrapper">
-        <div class="game-card">
-            <div class="game-visual" style="background-image: url('./res/capsule_bs.png');"></div>
-
-            <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="card-link-overlay" title="View Bottle Sorter on Steam"></a>
-
-            <div class="game-info-layer">
-                <div class="info-text">
-                    <div class="genre">Idle Tidy Up</div>
-                    <h3>Bottle Sorter:<br>Tidy Up the Liquor Shop!</h3>
-                </div>
-
-                <div class="store-buttons">
-                    <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="btn-store btn-steam">
-                        <i class="fa-brands fa-steam"></i> Steam
+<main id="main">
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <h1>
+                    <span class="hero-word">Adapt.</span>
+                    <span class="hero-word">Evolve.</span>
+                    <span class="hero-word hero-word-accent">Create.</span>
+                </h1>
+                <p class="hero-lead">An independent game studio crafting tactile and memorable experiences for PC and consoles.</p>
+                <div class="hero-actions">
+                    <a href="#games" class="hero-cta-primary">
+                        <span>Our Games</span>
+                    </a>
+                    <a href="#contact" class="hero-cta-secondary">
+                        <span>Contact</span>
                     </a>
                 </div>
             </div>
-        </div>
 
-        <div class="game-meta">
-            <p class="game-desc">Sort, stack, and organize a cozy liquor shop in a relaxing 3D physics-based tidying game designed for both quick sessions and chill play.</p>
-            <span class="game-release-badge">Planned: Jan 25, 2027</span>
-        </div>
-    </div>
-</section>
-
-<section id="about" class="about-section">
-    <div class="container">
-        <h2 class="section-title">About Us</h2>
-        <p class="section-subtitle">
-            Studio Gecko is an independent game development label focused on building polished, accessible games in Unity and bringing them across PC and console platforms.
-        </p>
-
-        <div class="about-grid">
-            <div class="about-card">
-                <i class="fa-solid fa-compass"></i>
-                <h3>Independent</h3>
-                <p>An independent label focused on tight scope, direct player feedback, and finishing what we start.</p>
-            </div>
-            <div class="about-card">
-                <i class="fa-brands fa-unity"></i>
-                <h3>Unity Engine</h3>
-                <p>Built on modern Unity pipelines optimized for smooth performance on desktop and handheld hardware.</p>
-            </div>
-            <div class="about-card">
-                <i class="fa-solid fa-gamepad"></i>
-                <h3>Multi-Platform</h3>
-                <p>Expanding our releases from PC storefronts to console ecosystems with tailored controller support.</p>
+            <div class="hero-media">
+                <div class="hero-media-frame" aria-hidden="true">
+                    <video muted loop playsinline preload="none" poster="./res/hero_poster.jpg" data-src="./res/hero_video.mp4" class="hero-video" id="hero-video">
+                        <img src="./res/hero_poster.jpg" alt="" width="880" height="495" decoding="async" fetchpriority="high" class="hero-fallback-img">
+                    </video>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="platforms" class="platforms-section container">
-    <h2 class="section-title">Target Platforms</h2>
-    <p class="section-subtitle">Delivering our games where players play. Console releases are currently in development.</p>
+    <section id="games" class="games-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Games</h2>
+                <p class="section-subtitle">Focused, replayable indie titles built with tight physics and approachable design.</p>
+            </div>
 
-    <div class="platform-grid">
-        <div class="platform-badge">
-            <i class="fa-brands fa-steam"></i>
-            <span>Steam (PC)</span>
+            <article class="game-card">
+                <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="game-visual-link" aria-hidden="true" tabindex="-1">
+                    <img src="./res/capsule_bs.jpg" alt="Bottle Sorter: Tidy Up the Liquor Shop! key art" width="616" height="353" loading="lazy" decoding="async" class="game-visual-img">
+                </a>
+
+                <div class="game-body">
+                    <div class="game-header">
+                        <div class="game-title-group">
+                            <h3>Bottle Sorter: Tidy Up the Liquor Shop!</h3>
+                            <div class="game-tags">
+                                <span class="game-genre">Idle Tidy Up</span>
+                                <span class="game-release-badge">Planned: Jan 25, 2027</span>
+                            </div>
+                        </div>
+                        <p class="game-desc">Sort, stack, and organize a cozy liquor shop in a relaxing 3D physics-based tidying game designed for both quick sessions and chill play.</p>
+                    </div>
+
+                    <div class="game-action">
+                        <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="btn-store btn-steam">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2a10 10 0 0 0-9.96 9.1l5.37 2.22a2.83 2.83 0 0 1 1.6-.5l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45a2.84 2.84 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.16 14.37-1.22-.5a2.13 2.13 0 0 0 4.02-.95 2.13 2.13 0 0 0-2.94-1.97l1.26.52a1.56 1.56 0 0 1-1.12 2.9zm6.35-9.6a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.19a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z"/>
+                            </svg>
+                            <span>View on Steam</span>
+                            <span class="sr-only">— Bottle Sorter: Tidy Up the Liquor Shop! (opens in new tab)</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
         </div>
-        <div class="platform-badge">
-            <i class="fa-brands fa-microsoft"></i>
-            <span>Microsoft Store</span>
-        </div>
-        <div class="platform-badge subtle">
-            <i class="fa-solid fa-gamepad"></i>
-            <span>Consoles (In Development)</span>
-        </div>
-    </div>
-</section>
+    </section>
 
-<section id="contact" class="contact-section">
-    <div class="container">
-        <h2 class="section-title">Contact</h2>
-        <p class="section-subtitle">For business inquiries, platform partnerships, press kits, or player support, feel free to reach out.</p>
-        <a href="mailto:contact@gecko.stdio.cfd" class="contact-cta">
-            <i class="fa-solid fa-envelope"></i>
-            <span>contact@gecko.stdio.cfd</span>
-        </a>
-        <p class="contact-note">Business, Partnerships &amp; Player Support &middot; We typically reply within 1–2 business days.</p>
-    </div>
-</section>
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Us</h2>
+                <p class="section-subtitle">
+                    Studio Gecko is an independent game development label focused on building polished, accessible games in Unity and bringing them across PC and console platforms.
+                </p>
+            </div>
 
-<footer>
+            <div class="about-grid">
+                <div class="about-item">
+                    <span class="about-icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5"/>
+                            <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <h3>Independent</h3>
+                    <p>An independent label focused on tight scope, direct player feedback, and finishing what we start.</p>
+                </div>
+                <div class="about-item">
+                    <span class="about-icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.9 2.3a1 1 0 0 0-.9 0L4.3 6.7a1 1 0 0 0-.5.87v8.86a1 1 0 0 0 .5.87l7.7 4.4a1 1 0 0 0 .9 0l7.7-4.4a1 1 0 0 0 .5-.87V7.57a1 1 0 0 0-.5-.87zm-.9 2 5.6 3.2-5.6 3.2-5.6-3.2zM5.8 9.3 11 12.2v6.4l-5.2-3zm12.4 0v6.3L13 18.6v-6.4z"/>
+                        </svg>
+                    </span>
+                    <h3>Unity Engine</h3>
+                    <p>Built on modern Unity pipelines optimized for smooth performance on desktop and handheld hardware.</p>
+                </div>
+                <div class="about-item">
+                    <span class="about-icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2.5" y="7" width="19" height="10" rx="5"/>
+                            <path d="M8.5 10v4M6.5 12h4"/>
+                            <circle cx="15.5" cy="11" r="0.85" fill="currentColor" stroke="none"/>
+                            <circle cx="17.5" cy="13" r="0.85" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <h3>Multi-Platform</h3>
+                    <p>Expanding our releases from PC storefronts to console ecosystems with tailored controller support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="platforms" class="platforms-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Target Platforms</h2>
+                <p class="section-subtitle">Delivering our games where players play. Console releases are currently in development.</p>
+            </div>
+
+            <div class="platform-grid">
+                <div class="platform-badge">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2a10 10 0 0 0-9.96 9.1l5.37 2.22a2.83 2.83 0 0 1 1.6-.5l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45a2.84 2.84 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.16 14.37-1.22-.5a2.13 2.13 0 0 0 4.02-.95 2.13 2.13 0 0 0-2.94-1.97l1.26.52a1.56 1.56 0 0 1-1.12 2.9zm6.35-9.6a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.19a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z"/>
+                    </svg>
+                    <span>Steam (PC)</span>
+                </div>
+                <div class="platform-badge">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <rect x="3" y="3" width="8.5" height="8.5" rx="0.8"/>
+                        <rect x="12.5" y="3" width="8.5" height="8.5" rx="0.8"/>
+                        <rect x="3" y="12.5" width="8.5" height="8.5" rx="0.8"/>
+                        <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="0.8"/>
+                    </svg>
+                    <span>Microsoft Store</span>
+                </div>
+                <div class="platform-badge subtle">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2.5" y="7" width="19" height="10" rx="5"/>
+                        <path d="M8.5 10v4M6.5 12h4"/>
+                        <circle cx="15.5" cy="11" r="0.85" fill="currentColor" stroke="none"/>
+                        <circle cx="17.5" cy="13" r="0.85" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span>Consoles (In Development)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container contact-band">
+            <div class="contact-copy">
+                <h2 class="section-title">Contact</h2>
+                <p class="contact-lead">For business inquiries, platform partnerships, press kits, or player support, feel free to reach out.</p>
+                <p class="contact-note">Business, Partnerships &amp; Player Support &middot; We typically reply within 1–2 business days.</p>
+            </div>
+            <a href="mailto:contact@gecko.stdio.cfd" class="contact-cta">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+                    <path d="m3 6 9 6.5L21 6"/>
+                </svg>
+                <span>contact@gecko.stdio.cfd</span>
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer id="site-footer">
     <div class="container">
         <div class="footer-links">
             <a href="mailto:contact@gecko.stdio.cfd">contact@gecko.stdio.cfd</a>
-            <span>&middot;</span>
-            <a href="#privacy" id="open-privacy">Privacy Policy</a>
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <button type="button" id="open-privacy" class="footer-link-btn">Privacy Policy</button>
         </div>
         <p>&copy; 2026 Studio Gecko. All rights reserved.</p>
+        <noscript>
+            <p class="noscript-note">JavaScript is disabled. To request our Privacy Policy, please email <a href="mailto:contact@gecko.stdio.cfd" class="text-accent">contact@gecko.stdio.cfd</a>.</p>
+        </noscript>
     </div>
 </footer>
 
 <!-- Privacy Policy Modal -->
-<div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
-    <div class="modal-box">
+<div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-describedby="privacy-updated" aria-hidden="true">
+    <div class="modal-box" tabindex="-1">
         <button type="button" class="modal-close" id="close-privacy" aria-label="Close Privacy Policy">&times;</button>
         <h2 id="privacy-title">Privacy Policy</h2>
-        <p class="updated">Last updated: December 2026</p>
+        <p class="updated" id="privacy-updated">Last updated: December 2026</p>
 
         <h3>1. Overview</h3>
         <p>Studio Gecko ("we", "our") respects your privacy. This website introduces our studio and games and does not require account registration or collect personal information directly through forms.</p>
@@ -754,28 +1441,179 @@
 
 <script>
     (function () {
+        const heroVideo = document.getElementById('hero-video');
+        if (heroVideo) {
+            const motionQuery = window.matchMedia
+                ? window.matchMedia('(prefers-reduced-motion: reduce)')
+                : null;
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const saveData = Boolean(conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g'));
+            let videoAttached = false;
+
+            function attachVideoSource() {
+                if (videoAttached) return;
+                const src = heroVideo.getAttribute('data-src');
+                if (!src) return;
+                const source = document.createElement('source');
+                source.src = src;
+                source.type = 'video/mp4';
+                heroVideo.insertBefore(source, heroVideo.firstChild);
+                heroVideo.load();
+                videoAttached = true;
+            }
+
+            function syncHeroMotion(prefersReduced) {
+                if (prefersReduced || saveData) {
+                    heroVideo.pause();
+                    return;
+                }
+                attachVideoSource();
+                const playPromise = heroVideo.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(function () {});
+                }
+            }
+
+            const startHeroVideo = function () {
+                syncHeroMotion(motionQuery ? motionQuery.matches : false);
+            };
+            if (document.readyState === 'complete') {
+                startHeroVideo();
+            } else {
+                window.addEventListener('load', startHeroVideo, { once: true });
+            }
+
+            if (motionQuery) {
+                if (typeof motionQuery.addEventListener === 'function') {
+                    motionQuery.addEventListener('change', function (e) {
+                        syncHeroMotion(e.matches);
+                    });
+                } else if (typeof motionQuery.addListener === 'function') {
+                    motionQuery.addListener(function (e) {
+                        syncHeroMotion(e.matches);
+                    });
+                }
+            }
+
+            heroVideo.addEventListener('error', function () {
+                const fallback = document.createElement('img');
+                fallback.src = './res/hero_poster.jpg';
+                fallback.alt = '';
+                fallback.width = 880;
+                fallback.height = 495;
+                fallback.className = 'hero-fallback-img';
+                if (heroVideo.parentNode) {
+                    heroVideo.parentNode.replaceChild(fallback, heroVideo);
+                }
+            });
+        }
+
         const modal = document.getElementById('privacy-modal');
         const openBtn = document.getElementById('open-privacy');
         const closeBtn = document.getElementById('close-privacy');
+        if (!modal || !openBtn || !closeBtn) return;
 
-        function openModal(e) {
-            if (e) e.preventDefault();
-            modal.classList.add('open');
+        const modalBox = modal.querySelector('.modal-box');
+        if (!modalBox) return;
+
+        const backgroundNodes = [
+            document.getElementById('skip-link'),
+            document.getElementById('site-header'),
+            document.getElementById('main'),
+            document.getElementById('site-footer')
+        ].filter(Boolean);
+
+        let lastFocused = null;
+        let backdropDown = false;
+        let savedPaddingRight = '';
+
+        function setBackgroundInert(isInert) {
+            backgroundNodes.forEach(function (node) {
+                if ('inert' in node) {
+                    node.inert = isInert;
+                }
+                if (isInert) {
+                    node.setAttribute('aria-hidden', 'true');
+                } else {
+                    node.removeAttribute('aria-hidden');
+                }
+            });
+        }
+
+        function getFocusable() {
+            return modalBox.querySelectorAll(
+                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            );
+        }
+
+        function openModal() {
+            if (modal.classList.contains('open')) return;
+            lastFocused = document.activeElement;
+            const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+            savedPaddingRight = document.body.style.paddingRight;
+            if (scrollbarWidth > 0) {
+                document.body.style.paddingRight = scrollbarWidth + 'px';
+            }
             document.body.style.overflow = 'hidden';
+            setBackgroundInert(true);
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            window.requestAnimationFrame(function () {
+                if (modal.classList.contains('open')) {
+                    closeBtn.focus();
+                }
+            });
         }
 
         function closeModal() {
+            if (!modal.classList.contains('open')) return;
             modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            setBackgroundInert(false);
             document.body.style.overflow = '';
+            document.body.style.paddingRight = savedPaddingRight;
+            if (lastFocused && typeof lastFocused.focus === 'function' && lastFocused.isConnected) {
+                lastFocused.focus();
+            }
         }
 
         openBtn.addEventListener('click', openModal);
         closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('mousedown', function (e) {
+            backdropDown = e.target === modal;
+        });
         modal.addEventListener('click', function (e) {
-            if (e.target === modal) closeModal();
+            if (e.target === modal && backdropDown) {
+                closeModal();
+            }
+            backdropDown = false;
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            if (!modal.classList.contains('open') || e.defaultPrevented) return;
+            if (e.key === 'Escape') {
+                closeModal();
+                return;
+            }
+            if (e.key === 'Tab') {
+                const focusable = getFocusable();
+                if (!focusable.length) {
+                    e.preventDefault();
+                    modalBox.focus();
+                    return;
+                }
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (!modalBox.contains(document.activeElement)) {
+                    e.preventDefault();
+                    (e.shiftKey ? last : first).focus();
+                } else if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         });
     })();
 </script>
