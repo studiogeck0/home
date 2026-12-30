@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Studio Gecko — Adapt. Evolve. Create.</title>
-    <meta name="description" content="Independent game development studio crafting playful, tactile PC and console experiences in Unity. Adapt. Evolve. Create.">
-    <meta name="theme-color" content="#121212">
+    <meta name="description" content="Independent game development studio crafting focused, cozy 3D physics games in Unity for PC and consoles. Adapt. Evolve. Create.">
+    <meta name="theme-color" content="#12311A">
     <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -14,7 +14,7 @@
     <link rel="preload" as="image" href="./res/hero_poster.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Chivo+Mono:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GHVS7DKKHF"></script>
@@ -42,65 +42,68 @@
     <style>
         /* --- Design Tokens --- */
         :root {
-            --primary-bg: #121212;
-            --hero-bg: #0e0e10;
-            --header-bg: rgba(14, 14, 16, 0.96);
-            --surface-bg: #1a1a1a;
-            --surface-subtle: rgba(26, 26, 26, 0.6);
-            --surface-elevated: #222222;
-            --surface-fallback: #181818;
-            --surface-tint: rgba(255, 255, 255, 0.06);
-            --surface-media: #ffffff;
-            --border-color: #2c2c2c;
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-media: rgba(255, 255, 255, 0.16);
-            --border-hover: rgba(255, 255, 255, 0.2);
-            --border-dashed: rgba(255, 255, 255, 0.28);
-            --border-strong: rgba(255, 255, 255, 0.34);
-            --text-main: #ffffff;
-            --text-soft: #e6e6e6;
-            --text-muted: #b0b0b0;
-            --text-subtle: #969696;
-            --divider-sep: #5a5a5a;
-            --scrollbar-thumb: #4a4a4a;
-            --scrollbar-thumb-hover: #666666;
-            --backdrop-scrim: rgba(0, 0, 0, 0.78);
-            --accent: #E3C565;
-            --accent-hover: #f0d77d;
-            --accent-ink: #121212;
-            --accent-ink-muted: #2e260c;
-            --accent-soft: rgba(227, 197, 101, 0.1);
-            --accent-border: rgba(227, 197, 101, 0.38);
-            --hero-glow: rgba(227, 197, 101, 0.1);
-            --hero-glow-end: rgba(18, 18, 18, 0);
-            --steam: #66c0f4;
-            --steam-soft: rgba(102, 192, 244, 0.12);
+            --fascia-bg: #12311A;
+            --fascia-deep: #0B2111;
+            --fascia-elevated: #1A4324;
+            --fascia-border: rgba(247, 244, 236, 0.16);
+            --fascia-border-strong: rgba(247, 244, 236, 0.34);
+            --fascia-ink: #F7F4EC;
+            --fascia-muted: #D2E4D5;
+            --fascia-subtle: #A8C7AE;
+
+            --stock-bg: #F6F1E5;
+            --stock-paper: #FFFDF8;
+            --stock-recess: #ECE5D5;
+            --stock-hover: #F2ECDD;
+            --highlight-tint: #EDF8E3;
+
+            --ink: #141914;
+            --ink-muted: #3F483E;
+            --ink-subtle: #576156;
+            --rule: #141914;
+            --rule-soft: #D5CCB9;
+
+            --lime: #6CD320;
+            --lime-hover: #7DE334;
+            --lime-ink: #0E190B;
+
+            --crimson: #D9232A;
+            --crimson-ink: #FFFFFF;
+
+            --backdrop-scrim: rgba(11, 24, 14, 0.76);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+            --radius-xs: 6px;
             --radius-sm: 8px;
             --radius-md: 12px;
-            --radius-lg: 16px;
+            --radius-lg: 18px;
+            --radius-xl: 22px;
             --radius-pill: 999px;
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-            --shadow-logo: 0 2px 10px rgba(0, 0, 0, 0.35);
-            --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.6);
-            --shadow-media: 0 28px 64px rgba(0, 0, 0, 0.65);
-            --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.7);
-            --shadow-btn: 0 8px 22px rgba(0, 0, 0, 0.4);
-            --shadow-btn-hover: 0 12px 28px rgba(0, 0, 0, 0.48);
-            --shadow-cta-gold: 0 12px 30px rgba(0, 0, 0, 0.25);
-            --shadow-cta-gold-hover: 0 16px 34px rgba(0, 0, 0, 0.32);
-            --text-display: clamp(2.85rem, 6.8vw, 5.45rem);
-            --text-section: clamp(1.85rem, 3.6vw, 2.65rem);
-            --text-title: clamp(1.45rem, 2.5vw, 2.05rem);
-            --text-heading: 1.125rem;
-            --text-lead: clamp(1.0625rem, 1.45vw, 1.1875rem);
+
+            --shadow-fascia-card: 0 22px 44px -12px rgba(4, 14, 7, 0.56), 0 6px 14px -4px rgba(4, 14, 7, 0.34);
+            --shadow-box: 0 18px 36px -12px rgba(16, 30, 18, 0.2), 0 4px 10px -2px rgba(16, 30, 18, 0.1);
+            --shadow-box-hover: 0 24px 44px -12px rgba(16, 30, 18, 0.26), 0 8px 16px -4px rgba(16, 30, 18, 0.14);
+            --shadow-btn: 0 8px 18px -6px rgba(6, 18, 9, 0.36), 0 2px 5px rgba(6, 18, 9, 0.2);
+            --shadow-btn-hover: 0 12px 24px -6px rgba(6, 18, 9, 0.44), 0 4px 8px rgba(6, 18, 9, 0.24);
+            --shadow-modal: 0 30px 70px -12px rgba(5, 16, 8, 0.6);
+
+            --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-body: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-data: 'Chivo Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+            --text-display: clamp(2.85rem, 5.7vw, 5.1rem);
+            --text-section: clamp(1.9rem, 3.4vw, 2.65rem);
+            --text-title: clamp(1.5rem, 2.6vw, 2.15rem);
+            --text-heading: 1.25rem;
+            --text-lead: clamp(1.0625rem, 1.45vw, 1.2rem);
             --text-body: 1rem;
             --text-ui: 0.9375rem;
             --text-sm: 0.875rem;
-            --text-label: 0.75rem;
+            --text-xs: 0.75rem;
         }
 
         /* --- Base & Browser Surfaces --- */
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -108,8 +111,8 @@
 
         html {
             scroll-behavior: smooth;
-            color-scheme: dark;
-            scrollbar-color: var(--scrollbar-thumb) var(--primary-bg);
+            color-scheme: light;
+            scrollbar-color: var(--fascia-elevated) var(--stock-bg);
             scrollbar-width: thin;
             scrollbar-gutter: stable;
         }
@@ -120,36 +123,37 @@
         }
 
         ::-webkit-scrollbar-track {
-            background: var(--primary-bg);
+            background: var(--stock-bg);
         }
 
         ::-webkit-scrollbar-thumb {
-            background: var(--scrollbar-thumb);
-            border: 2px solid var(--primary-bg);
+            background: var(--fascia-elevated);
+            border: 2px solid var(--stock-bg);
             border-radius: var(--radius-pill);
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: var(--scrollbar-thumb-hover);
+            background: var(--fascia-bg);
         }
 
         ::selection {
-            background: var(--accent);
-            color: var(--primary-bg);
+            background: var(--lime);
+            color: var(--lime-ink);
         }
 
         body {
-            font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            background-color: var(--primary-bg);
-            color: var(--text-main);
+            font-family: var(--font-body);
+            background-color: var(--stock-bg);
+            color: var(--ink);
             font-size: var(--text-body);
-            line-height: 1.68;
+            line-height: 1.65;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
             overflow-x: clip;
         }
 
         h1, h2, h3 {
+            font-family: var(--font-display);
             text-wrap: balance;
             overflow-wrap: anywhere;
         }
@@ -178,9 +182,15 @@
         }
 
         :focus-visible {
-            outline: 2px solid var(--accent);
+            outline: 2.5px solid var(--fascia-bg);
             outline-offset: 3px;
-            border-radius: 4px;
+            border-radius: var(--radius-xs);
+        }
+
+        .fascia-surface :focus-visible,
+        .contact-section :focus-visible,
+        footer :focus-visible {
+            outline-color: var(--lime);
         }
 
         /* --- Skip Link & SR Helper --- */
@@ -190,10 +200,12 @@
             inset-inline-start: 12px;
             z-index: 3000;
             padding: 10px 16px;
-            background: var(--accent);
-            color: var(--primary-bg);
+            background: var(--lime);
+            color: var(--lime-ink);
+            font-family: var(--font-display);
             font-size: var(--text-sm);
-            font-weight: 700;
+            font-weight: 800;
+            border: 2px solid var(--rule);
             border-radius: var(--radius-sm);
             transform: translateY(-200%);
             transition: transform 0.2s var(--ease-out);
@@ -201,7 +213,7 @@
 
         .skip-link:focus-visible {
             transform: translateY(0);
-            outline-color: var(--text-main);
+            outline-color: var(--fascia-ink);
         }
 
         .sr-only {
@@ -216,57 +228,52 @@
             border: 0;
         }
 
-        /* --- Utilities --- */
+        /* --- Layout Utilities --- */
         .container {
-            max-width: 1120px;
+            max-width: 1180px;
             margin: 0 auto;
-            padding-inline: 24px;
-        }
-
-        .text-accent {
-            color: var(--accent);
+            padding-inline: 28px;
         }
 
         section {
             scroll-margin-top: 24px;
-            contain: layout style;
         }
 
-        .section-header {
+        .section-head {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            gap: 16px 32px;
+            gap: 16px 36px;
             flex-wrap: wrap;
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 32px;
         }
 
         .section-title {
             font-size: var(--text-section);
-            font-weight: 900;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: -0.015em;
-            line-height: 1.05;
+            font-weight: 800;
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+            color: var(--ink);
         }
 
         .section-subtitle {
-            color: var(--text-muted);
+            color: var(--ink-muted);
             font-size: var(--text-body);
-            font-weight: 400;
-            max-width: 50ch;
-            line-height: 1.65;
-            letter-spacing: 0.005em;
+            max-width: 52ch;
+            line-height: 1.6;
         }
 
-        /* --- Header & Navigation --- */
+        /* --- Opening Forest Fascia (Header + Hero) --- */
+        .fascia-surface {
+            background:
+                radial-gradient(ellipse 68% 82% at 86% 18%, rgba(108, 211, 32, 0.13) 0%, rgba(18, 49, 26, 0) 68%),
+                var(--fascia-bg);
+            color: var(--fascia-ink);
+            border-bottom: 3px solid var(--rule);
+        }
+
         header {
-            position: relative;
-            z-index: 1000;
-            background: var(--header-bg);
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--fascia-border);
         }
 
         .header-inner {
@@ -274,32 +281,33 @@
             justify-content: space-between;
             align-items: center;
             padding-block: 18px;
-            gap: 20px;
+            gap: 16px 24px;
             flex-wrap: wrap;
         }
 
         .logo {
-            font-size: var(--text-heading);
-            font-weight: 900;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 800;
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.02em;
+            color: var(--fascia-ink);
             white-space: nowrap;
-            min-width: 0;
         }
 
         .logo-mark {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--surface-media);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 2px var(--rule), var(--shadow-btn);
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 3px;
             flex-shrink: 0;
-            box-shadow: var(--shadow-logo);
         }
 
         .logo-icon {
@@ -309,20 +317,24 @@
             display: block;
         }
 
-        .nav-links {
+        .nav-group {
             display: flex;
             align-items: center;
-            gap: 28px;
-            font-size: 0.8125rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            gap: 10px 28px;
             flex-wrap: wrap;
         }
 
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: var(--text-ui);
+            font-weight: 600;
+            color: var(--fascia-muted);
+        }
+
         .nav-links a {
-            color: var(--text-soft);
-            padding: 6px 2px;
+            padding: 6px 0;
             position: relative;
         }
 
@@ -332,15 +344,15 @@
             inset-inline: 0;
             bottom: 0;
             height: 2px;
-            background: var(--accent);
+            background: var(--lime);
             transform: scaleX(0);
-            transform-origin: center;
+            transform-origin: left;
             transition: transform 0.22s var(--ease-out);
         }
 
         .nav-links a:hover,
         .nav-links a:focus-visible {
-            color: var(--accent);
+            color: var(--fascia-ink);
         }
 
         .nav-links a:hover::after,
@@ -348,20 +360,42 @@
             transform: scaleX(1);
         }
 
-        /* --- Hero Section --- */
+        .header-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--lime);
+            color: var(--lime-ink);
+            border: 2px solid var(--rule);
+            font-family: var(--font-data);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .header-email:hover,
+        .header-email:focus-visible {
+            background: var(--lime-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn-hover);
+        }
+
+        .header-email:active {
+            transform: translateY(0);
+        }
+
+        /* --- Hero --- */
         .hero {
-            position: relative;
-            background:
-                radial-gradient(ellipse 56% 68% at 82% 46%, var(--hero-glow) 0%, var(--hero-glow-end) 72%),
-                linear-gradient(to bottom, var(--hero-bg) 0%, var(--primary-bg) 100%);
-            padding-block: clamp(64px, 9vw, 112px);
-            border-bottom: 1px solid var(--border-color);
+            padding-block: clamp(44px, 5.2vw, 68px) clamp(52px, 6vw, 76px);
         }
 
         .hero-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.95fr);
-            gap: 48px 56px;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 40px 52px;
             align-items: center;
         }
 
@@ -371,30 +405,27 @@
 
         .hero h1 {
             font-size: var(--text-display);
-            font-weight: 900;
-            line-height: 0.95;
-            margin-bottom: 28px;
-            text-transform: uppercase;
-            letter-spacing: -0.025em;
-            color: var(--text-main);
+            font-weight: 800;
+            line-height: 0.94;
+            letter-spacing: -0.035em;
+            color: var(--fascia-ink);
+            margin-bottom: 20px;
         }
 
-        .hero h1 .hero-word {
+        .hero-word {
             display: block;
         }
 
-        .hero h1 .hero-word-accent {
-            color: var(--accent);
+        .hero-word-accent {
+            color: var(--lime);
         }
 
         .hero-lead {
             font-size: var(--text-lead);
-            color: var(--text-muted);
-            max-width: 44ch;
-            font-weight: 400;
-            line-height: 1.62;
-            letter-spacing: 0.005em;
-            margin-bottom: 32px;
+            color: var(--fascia-muted);
+            max-width: 48ch;
+            line-height: 1.58;
+            margin-bottom: 28px;
         }
 
         .hero-actions {
@@ -404,78 +435,82 @@
             gap: 14px;
         }
 
-        .hero-cta-primary {
+        .btn-lime {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            min-height: 48px;
-            padding: 12px 26px;
-            border-radius: var(--radius-sm);
-            background: var(--accent);
-            color: var(--accent-ink);
-            font-weight: 700;
-            font-size: var(--text-ui);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+            min-height: 50px;
+            padding: 13px 26px;
+            border-radius: var(--radius-md);
+            background: var(--lime);
+            color: var(--lime-ink);
+            border: 2.5px solid var(--rule);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1rem;
             box-shadow: var(--shadow-btn);
         }
 
-        .hero-cta-primary > span,
-        .hero-cta-secondary > span,
-        .btn-store > span:not(.sr-only) {
-            display: block;
-            text-box: trim-both cap alphabetic;
-        }
-
-        .hero-cta-primary:hover,
-        .hero-cta-primary:focus-visible {
-            background: var(--accent-hover);
+        .btn-lime:hover,
+        .btn-lime:focus-visible {
+            background: var(--lime-hover);
             transform: translateY(-2px);
             box-shadow: var(--shadow-btn-hover);
         }
 
-        .hero-cta-primary:active {
+        .btn-lime:active {
             transform: translateY(0);
         }
 
-        .hero-cta-secondary {
+        .btn-forest {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 48px;
-            padding: 12px 22px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
+            gap: 8px;
+            min-height: 50px;
+            padding: 13px 24px;
+            border-radius: var(--radius-md);
+            background: var(--fascia-elevated);
+            color: var(--fascia-ink);
+            border: 2px solid var(--fascia-border-strong);
+            font-family: var(--font-display);
             font-weight: 700;
-            font-size: var(--text-ui);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+            font-size: 1rem;
         }
 
-        .hero-cta-secondary:hover,
-        .hero-cta-secondary:focus-visible {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: var(--accent-soft);
+        .btn-forest:hover,
+        .btn-forest:focus-visible {
+            border-color: var(--lime);
+            color: var(--lime);
+            background: rgba(108, 211, 32, 0.08);
         }
 
-        .hero-media {
+        .btn-forest:active {
+            transform: translateY(1px);
+        }
+
+        /* --- Die-Cut Studio Collector Crest --- */
+        .hero-crest {
+            background: #FFFFFF;
+            color: var(--ink);
+            border: 2.5px solid var(--rule);
+            border-radius: var(--radius-xl);
+            padding: 24px 26px 20px;
+            box-shadow: var(--shadow-fascia-card);
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
             min-width: 0;
         }
 
-        .hero-media-frame {
+        .crest-stage {
+            position: relative;
             width: 100%;
-            max-width: 440px;
             aspect-ratio: 16 / 9;
-            background: var(--surface-media);
-            border-radius: var(--radius-lg);
+            background: #FFFFFF;
+            border-radius: var(--radius-sm);
             overflow: hidden;
-            border: 1px solid var(--border-media);
-            box-shadow: var(--shadow-media);
         }
 
         .hero-video,
@@ -484,279 +519,652 @@
             height: 100%;
             object-fit: contain;
             display: block;
-            background: var(--surface-media);
+            background: #FFFFFF;
         }
 
-        /* --- Games Section (Flagship Split Showcase) --- */
+        .motion-toggle {
+            position: absolute;
+            inset-block-start: 4px;
+            inset-inline-end: 4px;
+            min-height: 30px;
+            min-width: 58px;
+            padding: 4px 10px;
+            border-radius: var(--radius-xs);
+            background: rgba(246, 241, 229, 0.9);
+            color: var(--ink);
+            border: 1.5px solid var(--rule-soft);
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+        }
+
+        .motion-toggle[hidden] {
+            display: none;
+        }
+
+        .motion-toggle:hover,
+        .motion-toggle:focus-visible {
+            background: var(--lime);
+            color: var(--lime-ink);
+            border-color: var(--rule);
+        }
+
+        .crest-stamps {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding-top: 14px;
+            border-top: 2px dashed var(--rule-soft);
+        }
+
+        .stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            border-radius: var(--radius-xs);
+            border: 1.5px solid var(--rule);
+            background: var(--stock-bg);
+            color: var(--ink);
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .stamp-btn {
+            cursor: pointer;
+            transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+        }
+
+        .stamp-btn:hover,
+        .stamp-btn:focus-visible {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px -2px rgba(16, 30, 18, 0.22);
+        }
+
+        .stamp-btn:active {
+            transform: translateY(0);
+        }
+
+        .stamp-btn[aria-pressed="true"] {
+            background: var(--fascia-bg);
+            color: var(--lime);
+            border-color: var(--rule);
+            border-style: solid;
+        }
+
+        .stamp-live {
+            background: var(--lime);
+            color: var(--lime-ink);
+        }
+
+        .stamp-dev {
+            border-style: dashed;
+            background: var(--stock-paper);
+            color: var(--ink-muted);
+        }
+
+        /* --- Flagship Game Section (Collector Box Showcase) --- */
         .games-section {
-            padding-block: clamp(72px, 8vw, 108px);
+            padding-block: clamp(56px, 6.5vw, 88px);
         }
 
-        .game-card {
-            display: grid;
-            grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-            background: var(--surface-bg);
-            border: 1px solid var(--border-color);
+        .edition-box {
+            background: var(--stock-paper);
+            border: 2.5px solid var(--rule);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: var(--shadow-card);
-            transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+            box-shadow: var(--shadow-box);
+            transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
         }
 
-        .game-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-hover);
+        .edition-box:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-box-hover);
+        }
+
+        .edition-banner {
+            background: var(--crimson);
+            color: var(--crimson-ink);
+            border-bottom: 2.5px solid var(--rule);
+            padding: 10px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px 20px;
+            flex-wrap: wrap;
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .edition-banner-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .edition-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(20, 25, 20, 0.28);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .edition-switch-btn {
+            background: transparent;
+            color: var(--crimson-ink);
+            border: none;
+            border-radius: var(--radius-xs);
+            padding: 5px 10px;
+            min-height: 28px;
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+        }
+
+        .edition-switch-btn[aria-pressed="true"] {
+            background: var(--stock-paper);
+            color: var(--ink);
+        }
+
+        .edition-switch-btn:hover:not([aria-pressed="true"]),
+        .edition-switch-btn:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            outline-color: #FFFFFF;
+        }
+
+        .edition-switch-btn:active {
+            transform: translateY(1px);
+        }
+
+        .edition-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+            align-items: stretch;
         }
 
         .game-visual-link {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             position: relative;
-            background: var(--surface-fallback);
+            background: #E21B23;
+            border-inline-end: 2.5px solid var(--rule);
             overflow: hidden;
-            width: 100%;
-            height: 100%;
             min-width: 0;
         }
 
         .game-visual-img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            aspect-ratio: 616 / 353;
+            object-fit: contain;
             object-position: center;
             display: block;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-align: center;
-            transition: transform 0.5s var(--ease-out);
+            transition: transform 0.45s var(--ease-out);
         }
 
-        .game-card:hover .game-visual-img {
-            transform: scale(1.03);
+        .edition-box:hover .game-visual-img {
+            transform: scale(1.025);
         }
 
         .game-body {
-            padding: 30px 34px;
+            padding: 28px 32px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 20px;
-            border-inline-start: 1px solid var(--border-subtle);
             min-width: 0;
+            min-height: 332px;
         }
 
-        .game-header {
-            min-width: 0;
+        .edition-view {
+            animation: edition-reveal 0.22s var(--ease-out);
         }
 
-        .game-title-group {
-            min-width: 0;
+        .edition-view[hidden] {
+            display: none;
         }
 
-        .game-title-group h3 {
+        @keyframes edition-reveal {
+            from {
+                opacity: 0.88;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .edition-specs {
+            margin-top: 14px;
+            border: 1.5px solid var(--rule);
+            border-radius: var(--radius-sm);
+            background: var(--stock-bg);
+            overflow: hidden;
+        }
+
+        .edition-spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--rule-soft);
+            font-size: var(--text-sm);
+        }
+
+        .edition-spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .edition-spec-item dt {
+            color: var(--ink-subtle);
+            font-weight: 600;
+        }
+
+        .edition-spec-item dd {
+            font-family: var(--font-data);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--ink);
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .game-body h3 {
             font-size: var(--text-title);
-            font-weight: 900;
-            color: var(--text-main);
-            line-height: 1.15;
-            letter-spacing: -0.02em;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--ink);
         }
 
         .game-tags {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
             gap: 8px;
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
-        .game-genre {
-            font-size: var(--text-label);
-            font-weight: 700;
-            color: var(--text-soft);
-            background: var(--surface-tint);
-            border: 1px solid var(--border-subtle);
+        .tag-edition {
+            display: inline-flex;
+            align-items: center;
             padding: 5px 11px;
-            border-radius: var(--radius-pill);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            max-width: 100%;
-        }
-
-        .game-release-badge {
-            font-size: var(--text-label);
+            border-radius: 6px;
+            border: 1.5px solid var(--rule);
+            background: var(--stock-bg);
+            color: var(--ink);
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
             font-weight: 700;
-            color: var(--accent);
-            border: 1px solid var(--accent-border);
-            background: var(--accent-soft);
-            padding: 5px 11px;
-            border-radius: var(--radius-pill);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             font-variant-numeric: tabular-nums;
-            max-width: 100%;
         }
 
         .game-desc {
-            margin-top: 18px;
-            color: var(--text-muted);
+            margin-top: 16px;
+            color: var(--ink-muted);
             font-size: var(--text-body);
-            font-weight: 400;
-            line-height: 1.65;
-            letter-spacing: 0.005em;
-            max-width: 46ch;
+            line-height: 1.62;
+            max-width: 48ch;
         }
 
         .game-action {
             padding-top: 20px;
-            border-top: 1px solid var(--border-subtle);
+            border-top: 2px dashed var(--rule-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px 20px;
+            flex-wrap: wrap;
         }
 
-        .btn-store {
+        .btn-steam {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             min-height: 48px;
-            width: 100%;
             padding: 12px 24px;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
+            background: var(--ink);
+            color: var(--stock-paper);
+            border: 2px solid var(--rule);
+            font-family: var(--font-display);
+            font-weight: 800;
             font-size: var(--text-ui);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-main);
-            background-color: var(--surface-elevated);
-            border: 1px solid var(--border-strong);
-            max-width: 100%;
-            text-align: center;
+            box-shadow: var(--shadow-btn);
         }
 
-        .btn-store svg.icon {
-            font-size: 1.15rem;
+        .btn-steam svg.icon {
+            font-size: var(--text-heading);
+            color: var(--lime);
         }
 
         .btn-steam:hover,
         .btn-steam:focus-visible {
-            background-color: var(--steam-soft);
-            border-color: var(--steam);
-            color: var(--steam);
-            box-shadow: var(--shadow-btn);
+            background: var(--fascia-bg);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn-hover);
         }
 
         .btn-steam:active {
-            transform: translateY(1px);
+            transform: translateY(0);
         }
 
-        /* --- About Section --- */
+        .game-app-id {
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            color: var(--ink-subtle);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* --- About Section (Back-of-Box Specification Ledger) --- */
         .about-section {
-            padding-block: clamp(72px, 8vw, 100px);
-            background: var(--surface-bg);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
+            padding-block: clamp(56px, 6.5vw, 88px);
+            background: var(--stock-recess);
+            border-top: 2.5px solid var(--rule);
+            border-bottom: 2.5px solid var(--rule);
         }
 
-        .about-grid {
+        .about-layout {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 32px;
+            grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+            gap: 36px 52px;
+            align-items: start;
         }
 
-        .about-item {
-            padding-top: 24px;
-            border-top: 2px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: start;
+        .about-intro {
             min-width: 0;
-            transition: border-color 0.25s var(--ease-out);
         }
 
-        .about-item:hover {
-            border-top-color: var(--accent);
+        .about-intro .section-title {
+            margin-bottom: 16px;
         }
 
-        .about-icon {
-            width: 48px;
-            height: 48px;
+        .about-lead {
+            color: var(--ink-muted);
+            font-size: var(--text-body);
+            line-height: 1.65;
+            max-width: 44ch;
+            margin-bottom: 28px;
+        }
+
+        .spec-list {
+            background: var(--stock-paper);
+            border: 2px solid var(--rule);
             border-radius: var(--radius-md);
-            background: var(--accent-soft);
-            border: 1px solid var(--accent-border);
-            color: var(--accent);
+            overflow: hidden;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 13px 18px;
+            border-bottom: 1.5px solid var(--rule-soft);
+            font-size: var(--text-sm);
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-row dt {
+            color: var(--ink-subtle);
+            font-weight: 600;
+        }
+
+        .spec-row dd {
+            font-family: var(--font-data);
+            font-weight: 700;
+            color: var(--ink);
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pillar-ledger {
+            background: var(--stock-paper);
+            border: 2.5px solid var(--rule);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-box);
+        }
+
+        .pillar-row {
+            display: grid;
+            grid-template-columns: 56px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+            padding: 26px 30px;
+            border-bottom: 2px solid var(--rule-soft);
+            transition: background-color 0.22s var(--ease-out);
+        }
+
+        .pillar-row:last-child {
+            border-bottom: none;
+        }
+
+        .pillar-row:hover {
+            background: var(--stock-hover);
+        }
+
+        .pillar-stamp {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background: var(--fascia-bg);
+            color: var(--lime);
+            border: 2px solid var(--rule);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            flex-shrink: 0;
-        }
-
-        .about-item h3 {
             font-size: var(--text-heading);
-            font-weight: 900;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
+            flex-shrink: 0;
+            transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
+        }
+
+        .pillar-row:hover .pillar-stamp {
+            background: var(--lime);
+            color: var(--lime-ink);
+        }
+
+        .pillar-copy h3 {
+            font-size: var(--text-heading);
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 6px;
             line-height: 1.2;
-            color: var(--text-main);
         }
 
-        .about-item p {
-            color: var(--text-muted);
+        .pillar-copy p {
+            color: var(--ink-muted);
             font-size: var(--text-body);
-            font-weight: 400;
-            line-height: 1.65;
-            letter-spacing: 0.005em;
-            max-width: 36ch;
+            line-height: 1.62;
+            max-width: 54ch;
         }
 
-        /* --- Platforms Section --- */
+        /* --- Target Platforms Section (Unified Hardware Readiness Panel) --- */
         .platforms-section {
-            padding-block: clamp(72px, 8vw, 100px);
+            padding-block: clamp(56px, 6.5vw, 88px);
         }
 
-        .platform-grid {
+        .platform-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .platform-filter-btn {
+            min-height: 40px;
+            padding: 7px 14px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--rule);
+            background: var(--stock-paper);
+            color: var(--ink);
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+        }
+
+        .platform-filter-btn:hover,
+        .platform-filter-btn:focus-visible {
+            background: var(--stock-hover);
+            transform: translateY(-1px);
+        }
+
+        .platform-filter-btn:active {
+            transform: translateY(0);
+        }
+
+        .platform-filter-btn[aria-pressed="true"] {
+            background: var(--fascia-bg);
+            color: var(--lime);
+        }
+
+        .platform-board {
+            background: var(--stock-paper);
+            border: 2.5px solid var(--rule);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-box);
+        }
+
+        .platform-row {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
+            grid-template-columns: minmax(0, 240px) minmax(0, 1fr) auto;
+            gap: 14px 28px;
+            align-items: center;
+            padding: 24px 30px;
+            border-bottom: 2px solid var(--rule-soft);
+            transition: background-color 0.22s var(--ease-out), opacity 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
         }
 
-        .platform-badge {
-            min-height: 76px;
-            max-width: 100%;
-            padding: 20px 24px;
-            background: var(--surface-bg);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
+        .platform-row:last-child {
+            border-bottom: none;
+        }
+
+        .platform-row:hover {
+            background: var(--stock-hover);
+        }
+
+        .platform-row.is-highlighted {
+            background: var(--highlight-tint);
+            box-shadow: inset 0 0 0 2.5px var(--fascia-bg);
+        }
+
+        .platform-row.is-dimmed {
+            opacity: 0.56;
+        }
+
+        .platform-row-dev {
+            background: rgba(236, 229, 213, 0.42);
+        }
+
+        .platform-id {
             display: flex;
             align-items: center;
-            justify-content: flex-start;
             gap: 14px;
-            font-size: var(--text-ui);
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            color: var(--text-main);
-            text-align: start;
-            overflow-wrap: break-word;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 800;
+            color: var(--ink);
             min-width: 0;
         }
 
-        .platform-badge svg.icon {
-            color: var(--accent);
-            font-size: 1.45rem;
+        .platform-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--stock-bg);
+            border: 2px solid var(--rule);
+            color: var(--fascia-bg);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-heading);
+            flex-shrink: 0;
         }
 
-        .platform-badge.subtle {
-            color: var(--text-muted);
+        .platform-row-dev .platform-icon-box {
             border-style: dashed;
-            border-color: var(--border-dashed);
-            background: var(--surface-subtle);
+            color: var(--ink-muted);
         }
 
-        /* --- Contact Section (Full-Conviction Gold Closing Band) --- */
+        .platform-detail {
+            color: var(--ink-muted);
+            font-size: var(--text-ui);
+            line-height: 1.55;
+            min-width: 0;
+        }
+
+        .platform-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .platform-link {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--text-sm);
+            color: var(--fascia-bg);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            padding: 6px 4px;
+        }
+
+        .platform-link:hover,
+        .platform-link:focus-visible {
+            color: var(--crimson);
+        }
+
+        /* --- Contact Closing Band (Deep Gecko-Forest Green) --- */
         .contact-section {
-            padding-block: clamp(68px, 7.5vw, 96px);
-            background: var(--accent);
-            color: var(--accent-ink);
+            padding-block: clamp(56px, 6.5vw, 84px);
+            background:
+                radial-gradient(ellipse 60% 90% at 14% 85%, rgba(108, 211, 32, 0.12) 0%, rgba(18, 49, 26, 0) 68%),
+                var(--fascia-bg);
+            color: var(--fascia-ink);
+            border-top: 3px solid var(--rule);
         }
 
         .contact-band {
@@ -768,29 +1176,37 @@
         }
 
         .contact-copy {
-            flex: 1 1 360px;
+            flex: 1 1 380px;
             min-width: 0;
         }
 
         .contact-section .section-title {
-            color: var(--accent-ink);
+            color: var(--fascia-ink);
             margin-bottom: 12px;
         }
 
         .contact-lead {
-            color: var(--accent-ink-muted);
-            font-size: var(--text-body);
-            font-weight: 500;
+            color: var(--fascia-muted);
+            font-size: var(--text-lead);
             max-width: 48ch;
             line-height: 1.58;
         }
 
         .contact-note {
-            margin-top: 10px;
-            font-size: var(--text-sm);
-            color: var(--accent-ink-muted);
+            margin-top: 12px;
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
             font-weight: 500;
+            color: var(--fascia-subtle);
             font-variant-numeric: tabular-nums;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
         .contact-cta {
@@ -798,70 +1214,93 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            min-height: 56px;
-            max-width: 100%;
-            padding: 16px 32px;
-            border-radius: var(--radius-sm);
-            background: var(--accent-ink);
-            color: var(--text-main);
+            min-height: 54px;
+            padding: 14px 26px;
+            border-radius: var(--radius-md);
+            background: var(--lime);
+            color: var(--lime-ink);
+            border: 2.5px solid var(--rule);
+            font-family: var(--font-data);
             font-weight: 700;
             font-size: var(--text-ui);
-            box-shadow: var(--shadow-cta-gold);
+            box-shadow: var(--shadow-btn);
             overflow-wrap: anywhere;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .contact-cta svg.icon {
-            font-size: 1.1rem;
-            color: var(--accent);
         }
 
         .contact-cta:hover,
         .contact-cta:focus-visible {
-            background: var(--surface-elevated);
-            color: var(--accent);
+            background: var(--lime-hover);
             transform: translateY(-2px);
-            box-shadow: var(--shadow-cta-gold-hover);
-            outline-color: var(--accent-ink);
+            box-shadow: var(--shadow-btn-hover);
         }
 
         .contact-cta:active {
             transform: translateY(0);
         }
 
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 54px;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            background: var(--fascia-elevated);
+            color: var(--fascia-ink);
+            border: 2px solid var(--fascia-border-strong);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--text-sm);
+            cursor: pointer;
+            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+        }
+
+        .copy-btn:hover,
+        .copy-btn:focus-visible {
+            border-color: var(--lime);
+            color: var(--lime);
+        }
+
+        .copy-btn:active {
+            transform: translateY(1px);
+        }
+
         /* --- Footer --- */
         footer {
-            text-align: center;
-            padding: 36px 0 40px;
-            color: var(--text-subtle);
+            background: var(--fascia-deep);
+            color: var(--fascia-subtle);
+            border-top: 1px solid var(--fascia-border);
+            padding-block: 30px 34px;
             font-size: var(--text-sm);
-            font-weight: 400;
-            background: var(--primary-bg);
             font-variant-numeric: tabular-nums;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px 28px;
+            flex-wrap: wrap;
         }
 
         .footer-links {
             display: flex;
-            justify-content: center;
             align-items: center;
             gap: 16px;
-            margin-bottom: 12px;
             flex-wrap: wrap;
         }
 
         .footer-links a,
         .footer-link-btn {
-            color: var(--text-muted);
+            color: var(--fascia-muted);
             background: none;
             border: none;
-            padding: 4px 2px;
+            padding: 6px 2px;
             cursor: pointer;
             font-size: var(--text-sm);
             font-weight: 500;
-            text-decoration: none;
             text-underline-offset: 4px;
-            overflow-wrap: anywhere;
             transition: color 0.2s var(--ease-out);
         }
 
@@ -869,20 +1308,25 @@
         .footer-links a:focus-visible,
         .footer-link-btn:hover,
         .footer-link-btn:focus-visible {
-            color: var(--accent);
+            color: var(--lime);
             text-decoration: underline;
         }
 
         .footer-sep {
-            color: var(--divider-sep);
+            color: var(--fascia-border-strong);
             user-select: none;
         }
 
         .noscript-note {
-            max-width: 56ch;
-            margin: 12px auto 0;
+            margin-top: 14px;
             font-size: var(--text-sm);
-            color: var(--text-muted);
+            color: var(--fascia-muted);
+        }
+
+        .noscript-note a {
+            color: var(--lime);
+            text-decoration: underline;
+            text-underline-offset: 4px;
         }
 
         /* --- Privacy Policy Modal --- */
@@ -910,16 +1354,16 @@
         }
 
         .modal-box {
-            background: var(--surface-bg);
-            border: 1px solid var(--border-color);
+            background: var(--stock-paper);
+            color: var(--ink);
+            border: 2.5px solid var(--rule);
             border-radius: var(--radius-lg);
-            max-width: 620px;
+            max-width: 640px;
             width: 100%;
-            max-height: 82vh;
-            max-height: 82dvh;
+            max-height: 84vh;
+            max-height: 84dvh;
             overflow-y: auto;
             overscroll-behavior: contain;
-            padding: 32px;
             position: relative;
             text-align: start;
             box-shadow: var(--shadow-modal);
@@ -932,160 +1376,154 @@
             transform: translateY(0) scale(1);
         }
 
+        .modal-header {
+            background: var(--fascia-bg);
+            color: var(--fascia-ink);
+            border-bottom: 2.5px solid var(--rule);
+            padding: 22px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .modal-header h2 {
+            font-size: clamp(1.35rem, 2vw, 1.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--fascia-ink);
+        }
+
+        .modal-header .updated {
+            margin-top: 4px;
+            font-family: var(--font-data);
+            font-size: var(--text-xs);
+            color: var(--fascia-subtle);
+            font-variant-numeric: tabular-nums;
+        }
+
         .modal-close {
-            position: absolute;
-            top: 14px;
-            inset-inline-end: 14px;
             width: 40px;
             height: 40px;
+            flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: transparent;
-            border: 1px solid transparent;
+            background: var(--fascia-elevated);
+            border: 1.5px solid var(--fascia-border-strong);
             border-radius: var(--radius-sm);
-            color: var(--text-muted);
-            font-size: 1.5rem;
+            color: var(--fascia-ink);
+            font-size: var(--text-heading);
             line-height: 1;
             cursor: pointer;
-            transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+            transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
         }
 
         .modal-close:hover,
         .modal-close:focus-visible {
-            color: var(--accent);
-            background: var(--surface-tint);
-            border-color: var(--border-subtle);
+            background: var(--lime);
+            color: var(--lime-ink);
+            border-color: var(--rule);
         }
 
-        .modal-box h2 {
-            font-size: clamp(1.35rem, 2vw, 1.5rem);
-            font-weight: 900;
-            color: var(--accent);
-            margin-bottom: 6px;
-            padding-inline-end: 44px;
-            letter-spacing: -0.01em;
-            line-height: 1.2;
+        .modal-content {
+            padding: 24px 28px 30px;
         }
 
-        .modal-box .updated {
-            font-size: var(--text-sm);
-            color: var(--text-subtle);
-            margin-bottom: 22px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .modal-box h3 {
-            font-size: var(--text-body);
-            font-weight: 700;
-            color: var(--text-main);
-            margin: 22px 0 6px;
+        .modal-content h3 {
+            font-size: 1.0625rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin: 20px 0 6px;
             line-height: 1.3;
             font-variant-numeric: tabular-nums;
         }
 
-        .modal-box p {
-            font-size: var(--text-body);
-            color: var(--text-muted);
-            font-weight: 400;
-            line-height: 1.68;
-            letter-spacing: 0.005em;
-            max-width: 60ch;
-            overflow-wrap: break-word;
+        .modal-content h3:first-child {
+            margin-top: 0;
         }
 
-        .modal-box p a {
+        .modal-content p {
+            font-size: var(--text-ui);
+            color: var(--ink-muted);
+            line-height: 1.65;
+            max-width: 60ch;
+        }
+
+        .modal-content p a {
+            color: var(--fascia-bg);
+            font-weight: 600;
             text-decoration: underline;
             text-underline-offset: 4px;
             overflow-wrap: anywhere;
         }
 
-        .modal-box p a:hover,
-        .modal-box p a:focus-visible {
-            color: var(--accent-hover);
+        .modal-content p a:hover,
+        .modal-content p a:focus-visible {
+            color: var(--crimson);
         }
 
         /* --- Tablet & Mobile Responsive --- */
         @media (max-width: 960px) {
+            .hero-grid,
+            .edition-grid,
+            .about-layout {
+                grid-template-columns: 1fr;
+            }
+
             .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .hero-media {
-                order: -1;
-                justify-content: flex-start;
-            }
-
-            .hero-media-frame {
-                max-width: 380px;
-            }
-
-            .game-card {
-                grid-template-columns: 1fr;
+                gap: 32px;
             }
 
             .game-visual-link {
+                border-inline-end: none;
+                border-bottom: 2.5px solid var(--rule);
                 aspect-ratio: 616 / 353;
-                height: auto;
             }
 
-            .game-body {
-                border-inline-start: none;
-                border-top: 1px solid var(--border-subtle);
-                padding: 28px;
-            }
-
-            .about-grid,
-            .platform-grid {
+            .platform-row {
                 grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 22px 24px;
             }
 
-            .about-grid {
-                gap: 28px;
+            .platform-status {
+                justify-content: flex-start;
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 720px) {
             .container {
                 padding-inline: 20px;
             }
 
             .header-inner {
-                flex-direction: column;
-                gap: 6px;
-                padding-block: 14px 8px;
+                padding-block: 14px;
+            }
+
+            .nav-group {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px 16px;
             }
 
             .nav-links {
-                gap: 0 10px;
-                font-size: var(--text-label);
-                justify-content: center;
+                gap: 16px;
+                font-size: var(--text-sm);
             }
 
             .nav-links a {
                 min-height: 44px;
                 display: inline-flex;
                 align-items: center;
-                padding-inline: 4px;
+            }
+
+            .header-email {
+                display: none;
             }
 
             .hero {
-                padding-block: 44px 56px;
-            }
-
-            .hero-media {
-                justify-content: center;
-            }
-
-            .hero-media-frame {
-                border-radius: var(--radius-md);
-                max-width: 340px;
-            }
-
-            .hero h1 {
-                font-size: clamp(2.45rem, 11.5vw, 3.6rem);
-                margin-bottom: 20px;
+                padding-block: 36px 44px;
             }
 
             .hero-actions {
@@ -1093,33 +1531,82 @@
                 align-items: stretch;
             }
 
-            .section-header {
-                margin-bottom: 28px;
-                padding-bottom: 16px;
+            .hero-crest {
+                padding: 18px 18px 16px;
+            }
+
+            .crest-stage {
+                display: flex;
+                flex-direction: column;
+                aspect-ratio: auto;
+                overflow: visible;
+            }
+
+            .hero-video,
+            .hero-fallback-img {
+                aspect-ratio: 16 / 9;
+                border-radius: var(--radius-sm);
+            }
+
+            .motion-toggle {
+                position: static;
+                align-self: flex-end;
+                margin-top: 8px;
+                min-height: 44px;
+                min-width: 72px;
+                padding: 8px 14px;
+                font-size: 0.75rem;
+            }
+
+            .stamp-btn {
+                min-height: 44px;
+                padding: 6px 12px;
+            }
+
+            .edition-banner {
+                padding: 10px 18px;
+            }
+
+            .edition-switch-btn {
+                min-height: 36px;
+                padding: 6px 12px;
+            }
+
+            .platform-filter-btn {
+                min-height: 44px;
             }
 
             .game-body {
-                padding: 22px 20px;
-                gap: 20px;
-            }
-
-            .platform-badge {
-                min-height: 64px;
-            }
-
-            .contact-cta {
-                width: 100%;
-                padding: 15px 20px;
-                font-size: var(--text-ui);
-            }
-
-            .modal-box {
                 padding: 24px 20px;
+                min-height: 0;
             }
 
-            .footer-links {
-                gap: 4px 12px;
-                margin-bottom: 8px;
+            .game-action {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .pillar-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                padding: 22px 20px;
+            }
+
+            .contact-actions {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .contact-cta,
+            .copy-btn {
+                width: 100%;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
             }
 
             .footer-links a,
@@ -1127,14 +1614,14 @@
                 min-height: 44px;
                 display: inline-flex;
                 align-items: center;
-                padding-inline: 6px;
             }
 
-            .modal-close {
-                width: 44px;
-                height: 44px;
-                top: 10px;
-                inset-inline-end: 10px;
+            .modal-header {
+                padding: 18px 20px;
+            }
+
+            .modal-content {
+                padding: 20px 20px 26px;
             }
         }
 
@@ -1146,64 +1633,70 @@
 
             .skip-link,
             .nav-links a::after,
-            .game-card,
+            .edition-box,
+            .edition-view,
             .game-visual-img,
             .modal-box,
-            .btn-store,
-            .hero-cta-primary,
-            .hero-cta-secondary,
-            .contact-cta {
+            .btn-lime,
+            .btn-steam,
+            .header-email,
+            .contact-cta,
+            .stamp-btn,
+            .platform-filter-btn,
+            .platform-row {
                 transition-property: color, background-color, border-color, opacity;
                 transition-duration: 0.15s;
             }
 
-            .nav-links a::after {
-                transform: none;
-                opacity: 0;
+            .edition-view {
+                animation: none;
             }
 
-            .nav-links a:hover::after,
-            .nav-links a:focus-visible::after {
-                opacity: 1;
+            .edition-box:hover,
+            .edition-box:hover .game-visual-img,
+            .btn-lime:hover,
+            .btn-forest:active,
+            .btn-steam:hover,
+            .header-email:hover,
+            .contact-cta:hover,
+            .copy-btn:active,
+            .edition-switch-btn:active,
+            .stamp-btn:hover,
+            .platform-filter-btn:hover {
+                transform: none;
             }
 
             .modal-box {
                 transform: none;
             }
-
-            .game-card:hover,
-            .game-card:hover .game-visual-img,
-            .hero-cta-primary:hover,
-            .hero-cta-primary:active,
-            .contact-cta:hover,
-            .contact-cta:active,
-            .btn-steam:active {
-                transform: none;
-            }
         }
 
-        /* --- High Contrast / Forced Colors --- */
+        /* --- Forced Colors / High Contrast --- */
         @media (forced-colors: active) {
-            .game-card,
-            .game-genre,
-            .game-release-badge,
-            .about-icon,
-            .platform-badge,
-            .btn-store,
-            .hero-cta-primary,
-            .hero-cta-secondary,
+            .hero-crest,
+            .edition-box,
+            .edition-switch,
+            .edition-switch-btn,
+            .pillar-ledger,
+            .platform-board,
+            .platform-filter-btn,
+            .spec-list,
+            .stamp,
+            .tag-edition,
+            .motion-toggle,
+            .header-email,
+            .btn-lime,
+            .btn-forest,
+            .btn-steam,
             .contact-cta,
+            .copy-btn,
             .modal-box,
             .modal-close {
-                border: 1px solid CanvasText;
+                border: 2px solid CanvasText;
             }
 
-            .platform-badge.subtle {
-                border-style: dashed;
-            }
-
-            .logo-mark,
-            .hero-media-frame {
+            .logo-icon,
+            .hero-crest {
                 forced-color-adjust: none;
             }
 
@@ -1217,85 +1710,139 @@
 
 <a href="#main" class="skip-link" id="skip-link">Skip to main content</a>
 
-<header id="site-header">
-    <div class="container header-inner">
-        <a href="#" class="logo">
-            <span class="logo-mark" aria-hidden="true">
-                <img src="./res/logo-96.png" alt="" width="32" height="32" decoding="async" class="logo-icon">
-            </span>
-            <span>STUDIO GECKO</span>
-        </a>
-        <nav class="nav-links" aria-label="Main Navigation">
-            <a href="#games">Games</a>
-            <a href="#about">About</a>
-            <a href="#platforms">Platforms</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </div>
-</header>
+<div class="fascia-surface" id="site-top">
+    <header id="site-header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <img src="./res/logo-96.png" alt="" width="32" height="32" decoding="async" class="logo-icon">
+                </span>
+                <span>STUDIO GECKO</span>
+            </a>
 
-<main id="main">
-    <section class="hero">
+            <div class="nav-group">
+                <nav class="nav-links" aria-label="Main Navigation">
+                    <a href="#games">Games</a>
+                    <a href="#about">About</a>
+                    <a href="#platforms">Platforms</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <a href="mailto:contact@gecko.stdio.cfd" class="header-email">contact@gecko.stdio.cfd</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" aria-label="Studio Gecko Introduction">
         <div class="container hero-grid">
             <div class="hero-copy">
                 <h1>
-                    <span class="hero-word">Adapt.</span>
-                    <span class="hero-word">Evolve.</span>
+                    <span class="hero-word">Adapt. Evolve.</span>
                     <span class="hero-word hero-word-accent">Create.</span>
                 </h1>
-                <p class="hero-lead">An independent game studio crafting tactile and memorable experiences for PC and consoles.</p>
+                <p class="hero-lead">An independent game development studio crafting focused, cozy 3D physics games in Unity — bringing tactile experiences from PC storefronts to console ecosystems.</p>
                 <div class="hero-actions">
-                    <a href="#games" class="hero-cta-primary">
-                        <span>Our Games</span>
+                    <a href="#games" class="btn-lime">
+                        <span>Explore Bottle Sorter</span>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/>
+                            <path d="m13 6 6 6-6 6"/>
+                        </svg>
                     </a>
-                    <a href="#contact" class="hero-cta-secondary">
-                        <span>Contact</span>
-                    </a>
+                    <a href="#contact" class="btn-forest">Partner &amp; Press Contact</a>
                 </div>
             </div>
 
-            <div class="hero-media">
-                <div class="hero-media-frame" aria-hidden="true">
-                    <video muted loop playsinline preload="none" poster="./res/hero_poster.jpg" data-src="./res/hero_video.mp4" class="hero-video" id="hero-video">
-                        <img src="./res/hero_poster.jpg" alt="" width="880" height="495" decoding="async" fetchpriority="high" class="hero-fallback-img">
+            <div class="hero-crest">
+                <div class="crest-stage">
+                    <video muted loop playsinline preload="none" poster="./res/hero_poster.jpg" data-src="./res/hero_video.mp4" class="hero-video" id="hero-video" aria-label="Studio Gecko animated logo">
+                        <img src="./res/hero_poster.jpg" alt="Studio Gecko mascot wordmark" width="880" height="495" decoding="async" fetchpriority="high" class="hero-fallback-img">
                     </video>
+                    <button type="button" class="motion-toggle" id="hero-motion-toggle" aria-label="Pause Studio Gecko logo animation" hidden>
+                        <span id="hero-motion-label">Pause</span>
+                    </button>
+                </div>
+                <div class="crest-stamps" role="group" aria-label="Inspect target platforms">
+                    <button type="button" class="stamp stamp-live stamp-btn" data-platform-select="steam" aria-pressed="false">Steam (PC)</button>
+                    <button type="button" class="stamp stamp-live stamp-btn" data-platform-select="msstore" aria-pressed="false">Microsoft Store</button>
+                    <button type="button" class="stamp stamp-dev stamp-btn" data-platform-select="consoles" aria-pressed="false">Consoles (In Dev)</button>
                 </div>
             </div>
         </div>
     </section>
+</div>
 
+<main id="main">
     <section id="games" class="games-section">
         <div class="container">
-            <div class="section-header">
+            <div class="section-head">
                 <h2 class="section-title">Our Games</h2>
                 <p class="section-subtitle">Focused, replayable indie titles built with tight physics and approachable design.</p>
             </div>
 
-            <article class="game-card">
-                <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="game-visual-link" aria-hidden="true" tabindex="-1">
-                    <img src="./res/capsule_bs.jpg" alt="Bottle Sorter: Tidy Up the Liquor Shop! key art" width="616" height="353" loading="lazy" decoding="async" class="game-visual-img">
-                </a>
+            <article class="edition-box" id="bottle-sorter-box">
+                <div class="edition-banner">
+                    <span>Flagship Title &middot; Unity 3D Physics</span>
+                    <div class="edition-banner-right">
+                        <span>Planned Release: Jan 25, 2027</span>
+                        <div class="edition-switch" role="group" aria-label="Bottle Sorter box view">
+                            <button type="button" class="edition-switch-btn" data-edition-view="front" aria-controls="edition-view-front" aria-pressed="true">Front Sleeve</button>
+                            <button type="button" class="edition-switch-btn" data-edition-view="specs" aria-controls="edition-view-specs" aria-pressed="false">Back Specs</button>
+                        </div>
+                    </div>
+                </div>
 
-                <div class="game-body">
-                    <div class="game-header">
-                        <div class="game-title-group">
+                <div class="edition-grid">
+                    <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="game-visual-link" aria-hidden="true" tabindex="-1">
+                        <img src="./res/capsule_bs.jpg" alt="" width="616" height="353" loading="lazy" decoding="async" class="game-visual-img">
+                    </a>
+
+                    <div class="game-body">
+                        <div class="edition-view" id="edition-view-front">
                             <h3>Bottle Sorter: Tidy Up the Liquor Shop!</h3>
                             <div class="game-tags">
-                                <span class="game-genre">Idle Tidy Up</span>
-                                <span class="game-release-badge">Planned: Jan 25, 2027</span>
+                                <span class="tag-edition">Idle Tidy Up</span>
+                                <span class="tag-edition">3D Physics</span>
+                                <span class="tag-edition">Unity Engine</span>
                             </div>
+                            <p class="game-desc">Sort, stack, and organize a cozy liquor shop in a relaxing 3D physics-based tidying game designed for both quick sessions and chill play.</p>
                         </div>
-                        <p class="game-desc">Sort, stack, and organize a cozy liquor shop in a relaxing 3D physics-based tidying game designed for both quick sessions and chill play.</p>
-                    </div>
 
-                    <div class="game-action">
-                        <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="btn-store btn-steam">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 2a10 10 0 0 0-9.96 9.1l5.37 2.22a2.83 2.83 0 0 1 1.6-.5l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45a2.84 2.84 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.16 14.37-1.22-.5a2.13 2.13 0 0 0 4.02-.95 2.13 2.13 0 0 0-2.94-1.97l1.26.52a1.56 1.56 0 0 1-1.12 2.9zm6.35-9.6a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.19a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z"/>
-                            </svg>
-                            <span>View on Steam</span>
-                            <span class="sr-only">— Bottle Sorter: Tidy Up the Liquor Shop! (opens in new tab)</span>
-                        </a>
+                        <div class="edition-view" id="edition-view-specs" hidden>
+                            <h3>Edition Technical Specs</h3>
+                            <dl class="edition-specs">
+                                <div class="edition-spec-item">
+                                    <dt>Genre</dt>
+                                    <dd>Idle Tidy Up · 3D Physics</dd>
+                                </div>
+                                <div class="edition-spec-item">
+                                    <dt>Engine</dt>
+                                    <dd>Unity 3D</dd>
+                                </div>
+                                <div class="edition-spec-item">
+                                    <dt>Planned Release</dt>
+                                    <dd>Jan 25, 2027</dd>
+                                </div>
+                                <div class="edition-spec-item">
+                                    <dt>Storefront</dt>
+                                    <dd>Steam App 5373820</dd>
+                                </div>
+                                <div class="edition-spec-item">
+                                    <dt>Platform Targets</dt>
+                                    <dd>Steam, MS Store, Consoles (In Dev)</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <div class="game-action">
+                            <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="btn-steam">
+                                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2a10 10 0 0 0-9.96 9.1l5.37 2.22a2.83 2.83 0 0 1 1.6-.5l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45a2.84 2.84 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.16 14.37-1.22-.5a2.13 2.13 0 0 0 4.02-.95 2.13 2.13 0 0 0-2.94-1.97l1.26.52a1.56 1.56 0 0 1-1.12 2.9zm6.35-9.6a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.19a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z"/>
+                                </svg>
+                                <span>View on Steam</span>
+                                <span class="sr-only">— Bottle Sorter: Tidy Up the Liquor Shop! (opens in new tab)</span>
+                            </a>
+                            <span class="game-app-id">Steam App 5373820</span>
+                        </div>
                     </div>
                 </div>
             </article>
@@ -1303,45 +1850,70 @@
     </section>
 
     <section id="about" class="about-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Us</h2>
-                <p class="section-subtitle">
-                    Studio Gecko is an independent game development label focused on building polished, accessible games in Unity and bringing them across PC and console platforms.
-                </p>
+        <div class="container about-layout">
+            <div class="about-intro">
+                <h2 class="section-title">About Studio Gecko</h2>
+                <p class="about-lead">Studio Gecko is an independent game development label focused on building polished, accessible games in Unity and bringing them across PC and console platforms.</p>
+
+                <dl class="spec-list">
+                    <div class="spec-row">
+                        <dt>Engine Pipeline</dt>
+                        <dd>Unity 3D</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Development Scope</dt>
+                        <dd>Independent Label</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Genre Focus</dt>
+                        <dd>Cozy 3D Physics</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Typical Reply</dt>
+                        <dd>1–2 Business Days</dd>
+                    </div>
+                </dl>
             </div>
 
-            <div class="about-grid">
-                <div class="about-item">
-                    <span class="about-icon" aria-hidden="true">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="pillar-ledger">
+                <div class="pillar-row">
+                    <span class="pillar-stamp" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="9.5"/>
                             <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" stroke="none"/>
                         </svg>
                     </span>
-                    <h3>Independent</h3>
-                    <p>An independent label focused on tight scope, direct player feedback, and finishing what we start.</p>
+                    <div class="pillar-copy">
+                        <h3>Independent</h3>
+                        <p>An independent label focused on tight scope, direct player feedback, and finishing what we start.</p>
+                    </div>
                 </div>
-                <div class="about-item">
-                    <span class="about-icon" aria-hidden="true">
-                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+                <div class="pillar-row">
+                    <span class="pillar-stamp" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12.9 2.3a1 1 0 0 0-.9 0L4.3 6.7a1 1 0 0 0-.5.87v8.86a1 1 0 0 0 .5.87l7.7 4.4a1 1 0 0 0 .9 0l7.7-4.4a1 1 0 0 0 .5-.87V7.57a1 1 0 0 0-.5-.87zm-.9 2 5.6 3.2-5.6 3.2-5.6-3.2zM5.8 9.3 11 12.2v6.4l-5.2-3zm12.4 0v6.3L13 18.6v-6.4z"/>
                         </svg>
                     </span>
-                    <h3>Unity Engine</h3>
-                    <p>Built on modern Unity pipelines optimized for smooth performance on desktop and handheld hardware.</p>
+                    <div class="pillar-copy">
+                        <h3>Unity Engine</h3>
+                        <p>Built on modern Unity pipelines optimized for smooth performance on desktop and handheld hardware.</p>
+                    </div>
                 </div>
-                <div class="about-item">
-                    <span class="about-icon" aria-hidden="true">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <div class="pillar-row">
+                    <span class="pillar-stamp" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2.5" y="7" width="19" height="10" rx="5"/>
                             <path d="M8.5 10v4M6.5 12h4"/>
                             <circle cx="15.5" cy="11" r="0.85" fill="currentColor" stroke="none"/>
                             <circle cx="17.5" cy="13" r="0.85" fill="currentColor" stroke="none"/>
                         </svg>
                     </span>
-                    <h3>Multi-Platform</h3>
-                    <p>Expanding our releases from PC storefronts to console ecosystems with tailored controller support.</p>
+                    <div class="pillar-copy">
+                        <h3>Multi-Platform</h3>
+                        <p>Expanding our releases from PC storefronts to console ecosystems with tailored controller support.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1349,35 +1921,70 @@
 
     <section id="platforms" class="platforms-section">
         <div class="container">
-            <div class="section-header">
+            <div class="section-head">
                 <h2 class="section-title">Target Platforms</h2>
                 <p class="section-subtitle">Delivering our games where players play. Console releases are currently in development.</p>
             </div>
 
-            <div class="platform-grid">
-                <div class="platform-badge">
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2a10 10 0 0 0-9.96 9.1l5.37 2.22a2.83 2.83 0 0 1 1.6-.5l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45a2.84 2.84 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.16 14.37-1.22-.5a2.13 2.13 0 0 0 4.02-.95 2.13 2.13 0 0 0-2.94-1.97l1.26.52a1.56 1.56 0 0 1-1.12 2.9zm6.35-9.6a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.19a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z"/>
-                    </svg>
-                    <span>Steam (PC)</span>
+            <div class="platform-controls" role="group" aria-label="Highlight target platform">
+                <button type="button" class="platform-filter-btn" data-platform-filter="all" aria-pressed="true">All Platforms</button>
+                <button type="button" class="platform-filter-btn" data-platform-filter="steam" aria-pressed="false">Steam (PC)</button>
+                <button type="button" class="platform-filter-btn" data-platform-filter="msstore" aria-pressed="false">Microsoft Store</button>
+                <button type="button" class="platform-filter-btn" data-platform-filter="consoles" aria-pressed="false">Consoles (In Dev)</button>
+            </div>
+            <p class="sr-only" id="platform-status" aria-live="polite"></p>
+
+            <div class="platform-board" id="platform-board">
+                <div class="platform-row" data-platform-row="steam">
+                    <div class="platform-id">
+                        <span class="platform-icon-box" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2a10 10 0 0 0-9.96 9.1l5.37 2.22a2.83 2.83 0 0 1 1.6-.5l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45a2.84 2.84 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.16 14.37-1.22-.5a2.13 2.13 0 0 0 4.02-.95 2.13 2.13 0 0 0-2.94-1.97l1.26.52a1.56 1.56 0 0 1-1.12 2.9zm6.35-9.6a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.19a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z"/>
+                            </svg>
+                        </span>
+                        <span>Steam (PC)</span>
+                    </div>
+                    <p class="platform-detail">Primary PC storefront. <em>Bottle Sorter: Tidy Up the Liquor Shop!</em> is listed on Steam with a planned release on Jan 25, 2027.</p>
+                    <div class="platform-status">
+                        <span class="stamp stamp-live">Store Page Live</span>
+                        <a href="https://store.steampowered.com/app/5373820/Bottle_Sorter_Tidy_Up_the_Liquor_Shop" target="_blank" rel="noopener noreferrer" class="platform-link">Open Steam<span class="sr-only"> (opens in new tab)</span></a>
+                    </div>
                 </div>
-                <div class="platform-badge">
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <rect x="3" y="3" width="8.5" height="8.5" rx="0.8"/>
-                        <rect x="12.5" y="3" width="8.5" height="8.5" rx="0.8"/>
-                        <rect x="3" y="12.5" width="8.5" height="8.5" rx="0.8"/>
-                        <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="0.8"/>
-                    </svg>
-                    <span>Microsoft Store</span>
+
+                <div class="platform-row" data-platform-row="msstore">
+                    <div class="platform-id">
+                        <span class="platform-icon-box" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="3" y="3" width="8.5" height="8.5" rx="0.8"/>
+                                <rect x="12.5" y="3" width="8.5" height="8.5" rx="0.8"/>
+                                <rect x="3" y="12.5" width="8.5" height="8.5" rx="0.8"/>
+                                <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="0.8"/>
+                            </svg>
+                        </span>
+                        <span>Microsoft Store</span>
+                    </div>
+                    <p class="platform-detail">Confirmed Windows storefront target alongside Steam for accessible desktop and handheld PC play.</p>
+                    <div class="platform-status">
+                        <span class="stamp stamp-live">Confirmed Target</span>
+                    </div>
                 </div>
-                <div class="platform-badge subtle">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2.5" y="7" width="19" height="10" rx="5"/>
-                        <path d="M8.5 10v4M6.5 12h4"/>
-                        <circle cx="15.5" cy="11" r="0.85" fill="currentColor" stroke="none"/>
-                        <circle cx="17.5" cy="13" r="0.85" fill="currentColor" stroke="none"/>
-                    </svg>
-                    <span>Consoles (In Development)</span>
+
+                <div class="platform-row platform-row-dev" data-platform-row="consoles">
+                    <div class="platform-id">
+                        <span class="platform-icon-box" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2.5" y="7" width="19" height="10" rx="5"/>
+                                <path d="M8.5 10v4M6.5 12h4"/>
+                                <circle cx="15.5" cy="11" r="0.85" fill="currentColor" stroke="none"/>
+                                <circle cx="17.5" cy="13" r="0.85" fill="currentColor" stroke="none"/>
+                            </svg>
+                        </span>
+                        <span>Consoles (In Development)</span>
+                    </div>
+                    <p class="platform-detail">Expanding from PC to console ecosystems with Unity multi-platform builds and tailored controller ergonomics.</p>
+                    <div class="platform-status">
+                        <span class="stamp stamp-dev">In Development</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1388,29 +1995,41 @@
             <div class="contact-copy">
                 <h2 class="section-title">Contact</h2>
                 <p class="contact-lead">For business inquiries, platform partnerships, press kits, or player support, feel free to reach out.</p>
-                <p class="contact-note">Business, Partnerships &amp; Player Support &middot; We typically reply within 1–2 business days.</p>
+                <p class="contact-note">Business, Partnerships &amp; Player Support &middot; Typical reply: 1–2 business days.</p>
             </div>
-            <a href="mailto:contact@gecko.stdio.cfd" class="contact-cta">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
-                    <path d="m3 6 9 6.5L21 6"/>
-                </svg>
-                <span>contact@gecko.stdio.cfd</span>
-            </a>
+            <div class="contact-actions">
+                <a href="mailto:contact@gecko.stdio.cfd" class="contact-cta">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+                        <path d="m3 6 9 6.5L21 6"/>
+                    </svg>
+                    <span>contact@gecko.stdio.cfd</span>
+                </a>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-email="contact@gecko.stdio.cfd">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span id="copy-email-label">Copy email</span>
+                </button>
+                <span class="sr-only" id="copy-status" aria-live="polite"></span>
+            </div>
         </div>
     </section>
 </main>
 
 <footer id="site-footer">
     <div class="container">
-        <div class="footer-links">
-            <a href="mailto:contact@gecko.stdio.cfd">contact@gecko.stdio.cfd</a>
-            <span class="footer-sep" aria-hidden="true">&middot;</span>
-            <button type="button" id="open-privacy" class="footer-link-btn">Privacy Policy</button>
+        <div class="footer-inner">
+            <p>&copy; 2026 Studio Gecko. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="mailto:contact@gecko.stdio.cfd">contact@gecko.stdio.cfd</a>
+                <span class="footer-sep" aria-hidden="true">&middot;</span>
+                <button type="button" id="open-privacy" class="footer-link-btn">Privacy Policy</button>
+            </div>
         </div>
-        <p>&copy; 2026 Studio Gecko. All rights reserved.</p>
         <noscript>
-            <p class="noscript-note">JavaScript is disabled. To request our Privacy Policy, please email <a href="mailto:contact@gecko.stdio.cfd" class="text-accent">contact@gecko.stdio.cfd</a>.</p>
+            <p class="noscript-note">JavaScript is disabled. To request our Privacy Policy, please email <a href="mailto:contact@gecko.stdio.cfd">contact@gecko.stdio.cfd</a>.</p>
         </noscript>
     </div>
 </footer>
@@ -1418,30 +2037,40 @@
 <!-- Privacy Policy Modal -->
 <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-describedby="privacy-updated" aria-hidden="true">
     <div class="modal-box" tabindex="-1">
-        <button type="button" class="modal-close" id="close-privacy" aria-label="Close Privacy Policy">&times;</button>
-        <h2 id="privacy-title">Privacy Policy</h2>
-        <p class="updated" id="privacy-updated">Last updated: December 2026</p>
+        <div class="modal-header">
+            <div>
+                <h2 id="privacy-title">Privacy Policy</h2>
+                <p class="updated" id="privacy-updated">Last updated: December 2026</p>
+            </div>
+            <button type="button" class="modal-close" id="close-privacy" aria-label="Close Privacy Policy">&times;</button>
+        </div>
 
-        <h3>1. Overview</h3>
-        <p>Studio Gecko ("we", "our") respects your privacy. This website introduces our studio and games and does not require account registration or collect personal information directly through forms.</p>
+        <div class="modal-content">
+            <h3>1. Overview</h3>
+            <p>Studio Gecko ("we", "our") respects your privacy. This website introduces our studio and games and does not require account registration or collect personal information directly through forms.</p>
 
-        <h3>2. Analytics</h3>
-        <p>We use Google Analytics (gtag.js) to understand general site traffic and improve the website experience. Google Analytics may use cookies or similar technologies to collect aggregated, anonymized usage data.</p>
+            <h3>2. Analytics</h3>
+            <p>We use Google Analytics (gtag.js) to understand general site traffic and improve the website experience. Google Analytics may use cookies or similar technologies to collect aggregated, anonymized usage data.</p>
 
-        <h3>3. External Links</h3>
-        <p>Our site contains links to third-party platforms such as Steam. Please review the privacy policies of those external services when visiting them.</p>
+            <h3>3. External Links</h3>
+            <p>Our site contains links to third-party platforms such as Steam. Please review the privacy policies of those external services when visiting them.</p>
 
-        <h3>4. Email Inquiries</h3>
-        <p>If you contact us via email, we will use your message and email address solely to respond to your inquiry and will not share it with third parties.</p>
+            <h3>4. Email Inquiries</h3>
+            <p>If you contact us via email, we will use your message and email address solely to respond to your inquiry and will not share it with third parties.</p>
 
-        <h3>5. Contact</h3>
-        <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:contact@gecko.stdio.cfd" class="text-accent">contact@gecko.stdio.cfd</a>.</p>
+            <h3>5. Contact</h3>
+            <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:contact@gecko.stdio.cfd">contact@gecko.stdio.cfd</a>.</p>
+        </div>
     </div>
 </div>
 
 <script>
     (function () {
+        /* --- Hero Video Motion & Accessible Toggle --- */
         const heroVideo = document.getElementById('hero-video');
+        const motionToggle = document.getElementById('hero-motion-toggle');
+        const motionLabel = document.getElementById('hero-motion-label');
+
         if (heroVideo) {
             const motionQuery = window.matchMedia
                 ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -1449,6 +2078,7 @@
             const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
             const saveData = Boolean(conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g'));
             let videoAttached = false;
+            let userPaused = false;
 
             function attachVideoSource() {
                 if (videoAttached) return;
@@ -1462,16 +2092,52 @@
                 videoAttached = true;
             }
 
+            function updateToggleUI(isPlaying) {
+                if (!motionToggle || !motionLabel) return;
+                motionToggle.hidden = false;
+                motionToggle.setAttribute(
+                    'aria-label',
+                    isPlaying ? 'Pause Studio Gecko logo animation' : 'Play Studio Gecko logo animation'
+                );
+                motionLabel.textContent = isPlaying ? 'Pause' : 'Play';
+            }
+
             function syncHeroMotion(prefersReduced) {
-                if (prefersReduced || saveData) {
+                if (prefersReduced || saveData || userPaused) {
                     heroVideo.pause();
+                    updateToggleUI(false);
                     return;
                 }
                 attachVideoSource();
                 const playPromise = heroVideo.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(function () {});
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(function () {
+                        updateToggleUI(true);
+                    }).catch(function () {
+                        updateToggleUI(false);
+                    });
+                } else {
+                    updateToggleUI(true);
                 }
+            }
+
+            if (motionToggle) {
+                motionToggle.addEventListener('click', function () {
+                    if (heroVideo.paused) {
+                        userPaused = false;
+                        attachVideoSource();
+                        const p = heroVideo.play();
+                        if (p && typeof p.then === 'function') {
+                            p.then(function () { updateToggleUI(true); }).catch(function () { updateToggleUI(false); });
+                        } else {
+                            updateToggleUI(true);
+                        }
+                    } else {
+                        userPaused = true;
+                        heroVideo.pause();
+                        updateToggleUI(false);
+                    }
+                });
             }
 
             const startHeroVideo = function () {
@@ -1498,16 +2164,147 @@
             heroVideo.addEventListener('error', function () {
                 const fallback = document.createElement('img');
                 fallback.src = './res/hero_poster.jpg';
-                fallback.alt = '';
+                fallback.alt = 'Studio Gecko mascot wordmark';
                 fallback.width = 880;
                 fallback.height = 495;
                 fallback.className = 'hero-fallback-img';
                 if (heroVideo.parentNode) {
                     heroVideo.parentNode.replaceChild(fallback, heroVideo);
                 }
+                if (motionToggle) motionToggle.hidden = true;
             });
         }
 
+        /* --- Tactile Packaging Edition Inspect --- */
+        const editionBtns = document.querySelectorAll('[data-edition-view]');
+        const editionFront = document.getElementById('edition-view-front');
+        const editionSpecs = document.getElementById('edition-view-specs');
+        if (editionBtns.length && editionFront && editionSpecs) {
+            editionBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const view = btn.getAttribute('data-edition-view');
+                    const showSpecs = view === 'specs';
+                    editionFront.hidden = showSpecs;
+                    editionSpecs.hidden = !showSpecs;
+                    editionBtns.forEach(function (b) {
+                        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                    });
+                });
+            });
+        }
+
+        /* --- Interactive Platform Spec Highlight --- */
+        const platformSection = document.getElementById('platforms');
+        const platformStatus = document.getElementById('platform-status');
+        const platformRows = document.querySelectorAll('[data-platform-row]');
+        const platformFilterBtns = document.querySelectorAll('[data-platform-filter]');
+        const heroPlatformBtns = document.querySelectorAll('[data-platform-select]');
+        const platformLabels = {
+            all: 'Showing all target platforms.',
+            steam: 'Highlighting Steam (PC).',
+            msstore: 'Highlighting Microsoft Store.',
+            consoles: 'Highlighting Consoles (In Development).'
+        };
+        let activePlatform = 'all';
+
+        function setPlatformHighlight(target) {
+            activePlatform = target || 'all';
+            platformRows.forEach(function (row) {
+                const key = row.getAttribute('data-platform-row');
+                const isMatch = activePlatform !== 'all' && key === activePlatform;
+                const isDim = activePlatform !== 'all' && key !== activePlatform;
+                row.classList.toggle('is-highlighted', isMatch);
+                row.classList.toggle('is-dimmed', isDim);
+            });
+            platformFilterBtns.forEach(function (btn) {
+                btn.setAttribute('aria-pressed', btn.getAttribute('data-platform-filter') === activePlatform ? 'true' : 'false');
+            });
+            heroPlatformBtns.forEach(function (btn) {
+                btn.setAttribute('aria-pressed', btn.getAttribute('data-platform-select') === activePlatform ? 'true' : 'false');
+            });
+            if (platformStatus) {
+                platformStatus.textContent = platformLabels[activePlatform] || '';
+            }
+        }
+
+        platformFilterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const key = btn.getAttribute('data-platform-filter');
+                setPlatformHighlight(key === activePlatform && key !== 'all' ? 'all' : key);
+            });
+        });
+
+        heroPlatformBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const key = btn.getAttribute('data-platform-select');
+                setPlatformHighlight(key);
+                if (platformSection) {
+                    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    platformSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        /* --- Copy Email Utility with Fallback & Error Recovery --- */
+        const copyBtn = document.getElementById('copy-email-btn');
+        const copyLabel = document.getElementById('copy-email-label');
+        const copyStatus = document.getElementById('copy-status');
+        if (copyBtn && copyLabel) {
+            let resetTimer = null;
+
+            function announceCopy(labelText, srText) {
+                copyLabel.textContent = labelText;
+                if (copyStatus) copyStatus.textContent = srText;
+                if (resetTimer) window.clearTimeout(resetTimer);
+                resetTimer = window.setTimeout(function () {
+                    copyLabel.textContent = 'Copy email';
+                    if (copyStatus) copyStatus.textContent = '';
+                }, 2600);
+            }
+
+            function fallbackCopy(text) {
+                try {
+                    const area = document.createElement('textarea');
+                    area.value = text;
+                    area.setAttribute('readonly', '');
+                    area.style.position = 'fixed';
+                    area.style.insetInlineStart = '-9999px';
+                    document.body.appendChild(area);
+                    area.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(area);
+                    return ok;
+                } catch (err) {
+                    return false;
+                }
+            }
+
+            copyBtn.addEventListener('click', function () {
+                const email = copyBtn.getAttribute('data-email') || 'contact@gecko.stdio.cfd';
+                const onSuccess = function () {
+                    announceCopy('Copied', 'Email address copied to clipboard.');
+                };
+                const onFailure = function () {
+                    announceCopy('Copy unavailable', 'Could not copy automatically. Use the contact@gecko.stdio.cfd email link instead.');
+                };
+
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(email).then(onSuccess).catch(function () {
+                        if (fallbackCopy(email)) {
+                            onSuccess();
+                        } else {
+                            onFailure();
+                        }
+                    });
+                } else if (fallbackCopy(email)) {
+                    onSuccess();
+                } else {
+                    onFailure();
+                }
+            });
+        }
+
+        /* --- Privacy Policy Modal --- */
         const modal = document.getElementById('privacy-modal');
         const openBtn = document.getElementById('open-privacy');
         const closeBtn = document.getElementById('close-privacy');
@@ -1518,7 +2315,7 @@
 
         const backgroundNodes = [
             document.getElementById('skip-link'),
-            document.getElementById('site-header'),
+            document.getElementById('site-top'),
             document.getElementById('main'),
             document.getElementById('site-footer')
         ].filter(Boolean);
@@ -1603,10 +2400,7 @@
                 }
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
-                if (!modalBox.contains(document.activeElement)) {
-                    e.preventDefault();
-                    (e.shiftKey ? last : first).focus();
-                } else if (e.shiftKey && document.activeElement === first) {
+                if (e.shiftKey && (document.activeElement === first || document.activeElement === modalBox)) {
                     e.preventDefault();
                     last.focus();
                 } else if (!e.shiftKey && document.activeElement === last) {

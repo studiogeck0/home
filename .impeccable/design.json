@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T18:10:00Z",
+  "title": "Design System: Studio Gecko",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "role": "primary",
+        "displayName": "Signal Lime",
+        "canonical": "#6CD320",
+        "tonalRamp": [
+          "#162E09",
+          "#244D0D",
+          "#367312",
+          "#4B9C17",
+          "#6CD320",
+          "#95E256",
+          "#C2F099",
+          "#EBFAD9"
+        ]
+      },
+      "lime-hover": {
+        "role": "primary",
+        "displayName": "Electric Lime",
+        "canonical": "#7DE334",
+        "tonalRamp": [
+          "#18310A",
+          "#28530E",
+          "#3D7E14",
+          "#58B01E",
+          "#7DE334",
+          "#A4EC69",
+          "#CCF5A9",
+          "#EEFCE0"
+        ]
+      },
+      "lime-ink": {
+        "role": "primary",
+        "displayName": "Deep Moss Ink",
+        "canonical": "#0E190B",
+        "tonalRamp": [
+          "#0E190B",
+          "#1C2E18",
+          "#2E4629",
+          "#466240",
+          "#65825E",
+          "#8EA688",
+          "#BDCBB9",
+          "#E8EFE6"
+        ]
+      },
+      "fascia-bg": {
+        "role": "secondary",
+        "displayName": "Gecko Forest",
+        "canonical": "#12311A",
+        "tonalRamp": [
+          "#0B2111",
+          "#12311A",
+          "#1E4C2A",
+          "#2E6D3E",
+          "#458F57",
+          "#6DB27D",
+          "#A4D2AE",
+          "#DFEFE2"
+        ]
+      },
+      "fascia-deep": {
+        "role": "secondary",
+        "displayName": "Pine Shadow",
+        "canonical": "#0B2111",
+        "tonalRamp": [
+          "#0B2111",
+          "#14351D",
+          "#224E2E",
+          "#356B44",
+          "#508A60",
+          "#77AC85",
+          "#ACCDB4",
+          "#E2EFE5"
+        ]
+      },
+      "fascia-elevated": {
+        "role": "secondary",
+        "displayName": "Canopy Green",
+        "canonical": "#1A4324",
+        "tonalRamp": [
+          "#0E2614",
+          "#1A4324",
+          "#276035",
+          "#3A804B",
+          "#55A167",
+          "#7EC08E",
+          "#B2DBBC",
+          "#E5F3E8"
+        ]
+      },
+      "fascia-ink": {
+        "role": "secondary",
+        "displayName": "Chalk Cream",
+        "canonical": "#F7F4EC",
+        "tonalRamp": [
+          "#24221D",
+          "#3D3A32",
+          "#5C584D",
+          "#7E796C",
+          "#A39D8E",
+          "#C8C2B4",
+          "#E6E1D5",
+          "#F7F4EC"
+        ]
+      },
+      "fascia-muted": {
+        "role": "secondary",
+        "displayName": "Sage Mist",
+        "canonical": "#D2E4D5",
+        "tonalRamp": [
+          "#1C291E",
+          "#314535",
+          "#4A6650",
+          "#68896E",
+          "#8AAC90",
+          "#AFCBB4",
+          "#D2E4D5",
+          "#EEF5EF"
+        ]
+      },
+      "fascia-subtle": {
+        "role": "secondary",
+        "displayName": "Lichen Grey",
+        "canonical": "#A8C7AE",
+        "tonalRamp": [
+          "#1A271C",
+          "#2D4231",
+          "#44624A",
+          "#608467",
+          "#81A688",
+          "#A8C7AE",
+          "#CEE0D1",
+          "#EDF3EE"
+        ]
+      },
+      "fascia-border": {
+        "role": "secondary",
+        "displayName": "Fascia Hairline",
+        "canonical": "rgba(247, 244, 236, 0.16)",
+        "tonalRamp": [
+          "#16271A",
+          "#253A2A",
+          "#3B5240",
+          "#596F5D",
+          "#7C9180",
+          "#A3B4A6",
+          "#CBD6CD",
+          "#EDF1EE"
+        ]
+      },
+      "fascia-border-strong": {
+        "role": "secondary",
+        "displayName": "Fascia Trim",
+        "canonical": "rgba(247, 244, 236, 0.34)",
+        "tonalRamp": [
+          "#1A2B1E",
+          "#2E4333",
+          "#495E4E",
+          "#697E6E",
+          "#8CA090",
+          "#B1C1B4",
+          "#D4DED6",
+          "#EFF3F0"
+        ]
+      },
+      "crimson": {
+        "role": "tertiary",
+        "displayName": "Edition Crimson",
+        "canonical": "#D9232A",
+        "tonalRamp": [
+          "#3B090C",
+          "#660E13",
+          "#98161D",
+          "#D9232A",
+          "#EA4F55",
+          "#F38589",
+          "#F9BDC0",
+          "#FDE9EA"
+        ]
+      },
+      "crimson-ink": {
+        "role": "tertiary",
+        "displayName": "Edition White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#212121",
+          "#3D3D3D",
+          "#5C5C5C",
+          "#7D7D7D",
+          "#A1A1A1",
+          "#C4C4C4",
+          "#E3E3E3",
+          "#FFFFFF"
+        ]
+      },
+      "stock-bg": {
+        "role": "neutral",
+        "displayName": "Uncoated Box Stock",
+        "canonical": "#F6F1E5",
+        "tonalRamp": [
+          "#26231C",
+          "#423D31",
+          "#625B4A",
+          "#867D68",
+          "#ABA18A",
+          "#CFC6B2",
+          "#E6DFCE",
+          "#F6F1E5"
+        ]
+      },
+      "stock-paper": {
+        "role": "neutral",
+        "displayName": "Sleeve Paper",
+        "canonical": "#FFFDF8",
+        "tonalRamp": [
+          "#262420",
+          "#423F38",
+          "#625E54",
+          "#868174",
+          "#ABA597",
+          "#CFCAC0",
+          "#EBE7DE",
+          "#FFFDF8"
+        ]
+      },
+      "stock-recess": {
+        "role": "neutral",
+        "displayName": "Ledger Kraft",
+        "canonical": "#ECE5D5",
+        "tonalRamp": [
+          "#252119",
+          "#403A2D",
+          "#605745",
+          "#837862",
+          "#A89B82",
+          "#CBBFA8",
+          "#E1D8C5",
+          "#F4EFE4"
+        ]
+      },
+      "stock-hover": {
+        "role": "neutral",
+        "displayName": "Warm Hover Tint",
+        "canonical": "#F2ECDD",
+        "tonalRamp": [
+          "#26221B",
+          "#413C30",
+          "#615A48",
+          "#857C66",
+          "#AA9F87",
+          "#CEC4AE",
+          "#E5DEC9",
+          "#F6F2E7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Black",
+        "canonical": "#141914",
+        "tonalRamp": [
+          "#141914",
+          "#272F27",
+          "#3F493F",
+          "#5B665B",
+          "#7B867B",
+          "#9FA89F",
+          "#C7CDC7",
+          "#EBEEEB"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Moss",
+        "canonical": "#3F483E",
+        "tonalRamp": [
+          "#181C17",
+          "#2B322A",
+          "#3F483E",
+          "#5A6559",
+          "#798578",
+          "#9DA89C",
+          "#C5CCC4",
+          "#EAECEA"
+        ]
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Catalog Slate",
+        "canonical": "#576156",
+        "tonalRamp": [
+          "#1B201B",
+          "#2F362E",
+          "#444D43",
+          "#576156",
+          "#768175",
+          "#9AA499",
+          "#C3CAC2",
+          "#E9ECE9"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Perforation Tan",
+        "canonical": "#D5CCB9",
+        "tonalRamp": [
+          "#25221B",
+          "#403B2F",
+          "#605847",
+          "#837963",
+          "#A79C84",
+          "#C8BEA8",
+          "#DFD8C8",
+          "#F4F0E7"
+        ]
+      },
+      "highlight-tint": {
+        "role": "neutral",
+        "displayName": "Selected Spec Tint",
+        "canonical": "#EDF8E3",
+        "tonalRamp": [
+          "#192912",
+          "#2C4520",
+          "#446733",
+          "#628C4D",
+          "#87B271",
+          "#B1D39D",
+          "#D6EBCA",
+          "#EDF8E3"
+        ]
+      },
+      "backdrop-scrim": {
+        "role": "neutral",
+        "displayName": "Modal Forest Scrim",
+        "canonical": "rgba(11, 24, 14, 0.76)",
+        "tonalRamp": [
+          "#0B180E",
+          "#172E1D",
+          "#274830",
+          "#3D6548",
+          "#5A8465",
+          "#81A78B",
+          "#B2CBB8",
+          "#E3EEE6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero stacked tagline (Adapt. Evolve. Create.) on Gecko Forest fascia."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Primary section landmarks (Our Games, About Studio Gecko, Target Platforms, Contact)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Flagship game title inside the collector box and Privacy Policy modal header."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Studio header wordmark, pillar ledger titles, and platform row names."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero positioning statement and closing contact introduction."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Editorial descriptions, studio overview, and pillar narrative copy."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Header navigation links, platform descriptions, Steam CTA label, and policy prose."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Specification table values, direct email CTAs, and tabular studio metadata."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Uppercase packaging banners, genre tags, platform status stamps, and filter toggles."
+      }
+    },
+    "shadows": [
+      {
+        "name": "fascia-card",
+        "value": "0 22px 44px -12px rgba(4, 14, 7, 0.56), 0 6px 14px -4px rgba(4, 14, 7, 0.34)",
+        "purpose": "Deep grounded lift for the white die-cut hero collector crest on Gecko Forest."
+      },
+      {
+        "name": "box",
+        "value": "0 18px 36px -12px rgba(16, 30, 18, 0.2), 0 4px 10px -2px rgba(16, 30, 18, 0.1)",
+        "purpose": "Resting physical box shadow for flagship edition card, pillar ledger, and platform board."
+      },
+      {
+        "name": "box-hover",
+        "value": "0 24px 44px -12px rgba(16, 30, 18, 0.26), 0 8px 16px -4px rgba(16, 30, 18, 0.14)",
+        "purpose": "Expanded elevation when hovering the Bottle Sorter edition box."
+      },
+      {
+        "name": "btn",
+        "value": "0 8px 18px -6px rgba(6, 18, 9, 0.36), 0 2px 5px rgba(6, 18, 9, 0.2)",
+        "purpose": "Resting tactile shadow for Signal Lime, Steam, header email, and contact CTAs."
+      },
+      {
+        "name": "btn-hover",
+        "value": "0 12px 24px -6px rgba(6, 18, 9, 0.44), 0 4px 8px rgba(6, 18, 9, 0.24)",
+        "purpose": "Lifted shadow paired with -2px vertical hover translation on primary CTAs."
+      },
+      {
+        "name": "modal",
+        "value": "0 30px 70px -12px rgba(5, 16, 8, 0.6)",
+        "purpose": "Highest elevation shadow for the Privacy Policy modal above the blurred forest scrim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary deceleration curve for button lift, card hover, nav underlines, and modal entry."
+      },
+      {
+        "name": "duration-ui",
+        "value": "0.2s",
+        "purpose": "Fast tactile transitions for buttons, links, stamps, filter buttons, and modal close controls."
+      },
+      {
+        "name": "duration-card",
+        "value": "0.28s",
+        "purpose": "Measured elevation shift for the collector edition box and modal entry (0.26s)."
+      },
+      {
+        "name": "duration-art-zoom",
+        "value": "0.45s",
+        "purpose": "Gentle 1.025x scale zoom on Bottle Sorter key art during edition-box hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.15s color/background/border/opacity only; transform: none",
+        "purpose": "Accessible fallback disabling transforms, zoom, smooth scroll, and hero video autoplay."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Lime Button",
+      "kind": "button",
+      "refersTo": "button-lime",
+      "description": "High-contrast Signal Lime primary CTA with ink border and tactile hover lift on forest fascias.",
+      "html": "<div class=\"ds-fascia-stage\"><button type=\"button\" class=\"ds-btn-lime\"><span>Explore Bottle Sorter</span><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-fascia-stage { background: #12311A; padding: 20px; border-radius: 12px; display: inline-flex; } .ds-btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 13px 26px; border-radius: 12px; background: #6CD320; color: #0E190B; border: 2.5px solid #141914; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 8px 18px -6px rgba(6, 18, 9, 0.36), 0 2px 5px rgba(6, 18, 9, 0.2); transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-lime:hover { background: #7DE334; transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(6, 18, 9, 0.44), 0 4px 8px rgba(6, 18, 9, 0.24); } .ds-btn-lime:focus-visible { outline: 2.5px solid #6CD320; outline-offset: 3px; background: #7DE334; transform: translateY(-2px); } .ds-btn-lime:active { transform: translateY(0); } .ds-icon { width: 1em; height: 1em; display: block; flex-shrink: 0; }"
+    },
+    {
+      "name": "Secondary Forest Button",
+      "kind": "button",
+      "refersTo": "button-forest",
+      "description": "Elevated Canopy Green secondary action paired beside primary CTAs on dark Gecko Forest bands.",
+      "html": "<div class=\"ds-forest-stage\"><button type=\"button\" class=\"ds-btn-forest\">Partner &amp; Press Contact</button><button type=\"button\" class=\"ds-btn-copy\"><svg class=\"ds-copy-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg><span>Copy email</span></button></div>",
+      "css": ".ds-forest-stage { background: #12311A; padding: 20px; border-radius: 12px; display: inline-flex; flex-wrap: wrap; gap: 12px; } .ds-btn-forest, .ds-btn-copy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 13px 24px; border-radius: 12px; background: #1A4324; color: #F7F4EC; border: 2px solid rgba(247, 244, 236, 0.34); font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-copy { font-size: 0.875rem; padding: 13px 20px; } .ds-btn-forest:hover, .ds-btn-copy:hover { border-color: #6CD320; color: #6CD320; background: rgba(108, 211, 32, 0.08); } .ds-btn-forest:focus-visible, .ds-btn-copy:focus-visible { outline: 2.5px solid #6CD320; outline-offset: 3px; border-color: #6CD320; color: #6CD320; } .ds-btn-forest:active, .ds-btn-copy:active { background: #12311A; } .ds-copy-icon { width: 1em; height: 1em; display: block; flex-shrink: 0; }"
+    },
+    {
+      "name": "Steam Storefront Button",
+      "kind": "button",
+      "refersTo": "button-steam",
+      "description": "Print-black collector-box CTA with Signal Lime Steam glyph that shifts to Gecko Forest on hover.",
+      "html": "<div class=\"ds-stock-stage\"><button type=\"button\" class=\"ds-btn-steam\"><svg class=\"ds-steam-icon\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-9.96 9.1l5.37 2.22a2.83 2.83 0 0 1 1.6-.5l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45a2.84 2.84 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.16 14.37-1.22-.5a2.13 2.13 0 0 0 4.02-.95 2.13 2.13 0 0 0-2.94-1.97l1.26.52a1.56 1.56 0 0 1-1.12 2.9zm6.35-9.6a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.19a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z\"/></svg><span>View on Steam</span></button></div>",
+      "css": ".ds-stock-stage { background: #FFFDF8; padding: 20px; border-radius: 12px; display: inline-flex; } .ds-btn-steam { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 12px; background: #141914; color: #FFFDF8; border: 2px solid #141914; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 0.9375rem; cursor: pointer; box-shadow: 0 8px 18px -6px rgba(6, 18, 9, 0.36), 0 2px 5px rgba(6, 18, 9, 0.2); transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-steam-icon { width: 1.15rem; height: 1.15rem; color: #6CD320; display: block; flex-shrink: 0; } .ds-btn-steam:hover { background: #12311A; color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(6, 18, 9, 0.44), 0 4px 8px rgba(6, 18, 9, 0.24); } .ds-btn-steam:focus-visible { outline: 2.5px solid #12311A; outline-offset: 3px; background: #12311A; color: #FFFFFF; } .ds-btn-steam:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Studio Fascia Navigation",
+      "kind": "nav",
+      "refersTo": "header-email",
+      "description": "Opening Gecko Forest studio header combining die-cut badge, lime-underlined anchors, and mono email CTA.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-brand\"><span class=\"ds-logo-mark\" aria-hidden=\"true\"><svg class=\"ds-logo-svg\" viewBox=\"0 0 32 32\" fill=\"none\"><rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M16 5C10 5 5.5 9.6 5.5 16S10 27 16 27c5.1 0 9.6-3.1 10.2-8.4h-8.5v-4.2h13.5V16c0 8.2-6 14-15.2 14\" stroke=\"#6CD320\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"10.5\" r=\"2\" fill=\"#12311A\"/></svg></span><span class=\"ds-logo-text\">STUDIO GECKO</span></div><nav class=\"ds-nav\" aria-label=\"Preview navigation\"><a href=\"#games\" class=\"ds-nav-link\">Games</a><a href=\"#about\" class=\"ds-nav-link\">About</a><a href=\"#platforms\" class=\"ds-nav-link\">Platforms</a><a href=\"#contact\" class=\"ds-nav-link\">Contact</a></nav><a href=\"mailto:contact@gecko.stdio.cfd\" class=\"ds-header-email\">contact@gecko.stdio.cfd</a></header>",
+      "css": ".ds-header { background: #12311A; color: #F7F4EC; border-bottom: 3px solid #141914; border-radius: 12px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; } .ds-header-brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 1.125rem; letter-spacing: 0.02em; } .ds-logo-mark { width: 38px; height: 38px; border-radius: 11px; background: #FFFFFF; border: 2px solid #141914; display: inline-flex; align-items: center; justify-content: center; padding: 3px; box-shadow: 0 4px 10px rgba(4, 14, 7, 0.32); } .ds-logo-svg { width: 100%; height: 100%; display: block; } .ds-nav { display: flex; align-items: center; gap: 20px; font-family: 'Work Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; } .ds-nav-link { color: #D2E4D5; text-decoration: none; padding: 6px 2px; position: relative; transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #6CD320; transform: scaleX(0); transform-origin: left; transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover, .ds-nav-link:focus-visible { color: #F7F4EC; outline: none; } .ds-nav-link:hover::after, .ds-nav-link:focus-visible::after { transform: scaleX(1); } .ds-nav-link:active { color: #6CD320; } .ds-header-email { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 16px; border-radius: 8px; background: #6CD320; color: #0E190B; border: 2px solid #141914; text-decoration: none; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 0.8125rem; font-weight: 700; box-shadow: 0 8px 18px -6px rgba(6, 18, 9, 0.36), 0 2px 5px rgba(6, 18, 9, 0.2); transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-header-email:hover { background: #7DE334; transform: translateY(-2px); } .ds-header-email:focus-visible { outline: 2.5px solid #6CD320; outline-offset: 3px; background: #7DE334; } .ds-header-email:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Platform Status Stamps",
+      "kind": "chip",
+      "refersTo": "stamp-live",
+      "description": "Printed monospace readiness stickers distinguishing confirmed storefronts (lime) from in-dev targets (dashed).",
+      "html": "<div class=\"ds-stamp-rail\"><button type=\"button\" class=\"ds-stamp ds-stamp-live\">Steam (PC)</button><button type=\"button\" class=\"ds-stamp ds-stamp-live\">Store Page Live</button><button type=\"button\" class=\"ds-stamp ds-stamp-dev\">Consoles (In Dev)</button><button type=\"button\" class=\"ds-stamp ds-stamp-active\" aria-pressed=\"true\">Selected Target</button></div>",
+      "css": ".ds-stamp-rail { background: #FFFFFF; padding: 16px; border: 2px solid #141914; border-radius: 14px; display: inline-flex; flex-wrap: wrap; gap: 8px; } .ds-stamp { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 6px; border: 1.5px solid #141914; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-stamp-live { background: #6CD320; color: #0E190B; } .ds-stamp-dev { background: #FFFDF8; color: #3F483E; border-style: dashed; } .ds-stamp-active { background: #12311A; color: #6CD320; border-style: solid; } .ds-stamp:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -2px rgba(16, 30, 18, 0.22); } .ds-stamp:focus-visible { outline: 2.5px solid #12311A; outline-offset: 3px; } .ds-stamp:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Platform Filter Controls",
+      "kind": "chip",
+      "refersTo": "platform-filter",
+      "description": "Interactive specification filter buttons above the target platform readiness board.",
+      "html": "<div class=\"ds-filter-group\" role=\"group\" aria-label=\"Highlight target platform\"><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"true\">All Platforms</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Steam (PC)</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Microsoft Store</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Consoles (In Dev)</button></div>",
+      "css": ".ds-filter-group { background: #F6F1E5; padding: 16px; border-radius: 12px; display: inline-flex; flex-wrap: wrap; gap: 8px; } .ds-filter-btn { min-height: 40px; padding: 7px 14px; border-radius: 8px; border: 2px solid #141914; background: #FFFDF8; color: #141914; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-filter-btn:hover { background: #F2ECDD; transform: translateY(-1px); } .ds-filter-btn:focus-visible { outline: 2.5px solid #12311A; outline-offset: 3px; } .ds-filter-btn:active { transform: translateY(0); } .ds-filter-btn[aria-pressed='true'] { background: #12311A; color: #6CD320; }"
+    },
+    {
+      "name": "Collector Edition Box",
+      "kind": "card",
+      "refersTo": "edition-box",
+      "description": "Signature packaging showcase combining the crimson edition header, sleeve/spec switch, tags, and Steam footer.",
+      "html": "<article class=\"ds-edition-box\"><div class=\"ds-edition-banner\"><span>Flagship Title &middot; Unity 3D Physics</span><div class=\"ds-edition-switch\" role=\"group\" aria-label=\"Box view\"><button type=\"button\" class=\"ds-switch-btn\" aria-pressed=\"true\">Front Sleeve</button><button type=\"button\" class=\"ds-switch-btn\" aria-pressed=\"false\">Back Specs</button></div></div><div class=\"ds-edition-body\"><h3 class=\"ds-edition-title\">Bottle Sorter: Tidy Up the Liquor Shop!</h3><div class=\"ds-edition-tags\"><span class=\"ds-tag\">Idle Tidy Up</span><span class=\"ds-tag\">3D Physics</span><span class=\"ds-tag\">Unity Engine</span></div><p class=\"ds-edition-desc\">Sort, stack, and organize a cozy liquor shop in a relaxing 3D physics-based tidying game.</p><div class=\"ds-edition-footer\"><span class=\"ds-app-id\">Planned Release: Jan 25, 2027 &middot; Steam App 5373820</span></div></div></article>",
+      "css": ".ds-edition-box { max-width: 520px; background: #FFFDF8; color: #141914; border: 2.5px solid #141914; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 36px -12px rgba(16, 30, 18, 0.2), 0 4px 10px -2px rgba(16, 30, 18, 0.1); transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1); } .ds-edition-box:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -12px rgba(16, 30, 18, 0.26), 0 8px 16px -4px rgba(16, 30, 18, 0.14); } .ds-edition-banner { background: #D9232A; color: #FFFFFF; border-bottom: 2.5px solid #141914; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-edition-switch { display: inline-flex; background: rgba(20, 25, 20, 0.28); border: 1.5px solid rgba(255, 255, 255, 0.45); border-radius: 7px; padding: 2px; gap: 2px; } .ds-switch-btn { background: transparent; color: #FFFFFF; border: none; border-radius: 5px; padding: 5px 10px; min-height: 28px; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-switch-btn[aria-pressed='true'] { background: #FFFDF8; color: #141914; } .ds-switch-btn:hover:not([aria-pressed='true']) { background: rgba(255, 255, 255, 0.18); } .ds-switch-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; } .ds-switch-btn:active { opacity: 0.85; } .ds-edition-body { padding: 22px 24px; } .ds-edition-title { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; } .ds-edition-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .ds-tag { padding: 5px 11px; border-radius: 6px; border: 1.5px solid #141914; background: #F6F1E5; color: #141914; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; } .ds-edition-desc { margin: 14px 0 0; font-family: 'Work Sans', system-ui, sans-serif; color: #3F483E; font-size: 0.95rem; line-height: 1.6; } .ds-edition-footer { margin-top: 18px; padding-top: 14px; border-top: 2px dashed #D5CCB9; } .ds-app-id { font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; color: #576156; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Studio Pillar Ledger Row",
+      "kind": "custom",
+      "refersTo": "pillar-stamp",
+      "description": "Back-of-box studio pillar row featuring a 52px forest-and-lime stamp that inverts on hover.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-pillar-row\" tabindex=\"0\"><span class=\"ds-pillar-stamp\" aria-hidden=\"true\"><svg class=\"ds-pillar-svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.9 2.3a1 1 0 0 0-.9 0L4.3 6.7a1 1 0 0 0-.5.87v8.86a1 1 0 0 0 .5.87l7.7 4.4a1 1 0 0 0 .9 0l7.7-4.4a1 1 0 0 0 .5-.87V7.57a1 1 0 0 0-.5-.87zm-.9 2 5.6 3.2-5.6 3.2-5.6-3.2zM5.8 9.3 11 12.2v6.4l-5.2-3zm12.4 0v6.3L13 18.6v-6.4z\"/></svg></span><div class=\"ds-pillar-copy\"><h3 class=\"ds-pillar-title\">Unity Engine</h3><p class=\"ds-pillar-text\">Built on modern Unity pipelines optimized for smooth performance on desktop and handheld hardware.</p></div></div></div>",
+      "css": ".ds-ledger { max-width: 520px; background: #FFFDF8; border: 2.5px solid #141914; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 36px -12px rgba(16, 30, 18, 0.2), 0 4px 10px -2px rgba(16, 30, 18, 0.1); } .ds-pillar-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; align-items: start; padding: 24px 26px; transition: background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; } .ds-pillar-row:hover { background: #F2ECDD; } .ds-pillar-row:focus-visible { outline: 2.5px solid #12311A; outline-offset: -3px; background: #F2ECDD; } .ds-pillar-row:active { background: #ECE5D5; } .ds-pillar-stamp { width: 52px; height: 52px; border-radius: 12px; background: #12311A; color: #6CD320; border: 2px solid #141914; display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pillar-row:hover .ds-pillar-stamp, .ds-pillar-row:focus-visible .ds-pillar-stamp { background: #6CD320; color: #0E190B; } .ds-pillar-svg { width: 1.35rem; height: 1.35rem; display: block; } .ds-pillar-title { margin: 0 0 6px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.25rem; font-weight: 800; color: #141914; line-height: 1.2; } .ds-pillar-text { margin: 0; font-family: 'Work Sans', system-ui, sans-serif; font-size: 1rem; color: #3F483E; line-height: 1.62; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Box-Art Showroom",
+    "overview": "Studio Gecko presents itself as a boutique physical-edition game label rather than an anonymous dark-mode indie template. The interface pairs deep gecko-forest storefront fascias with warm, uncoated collector-box cardstock, crisp print-black ink rules, and tactile packaging components that treat a shipping digital title with the care of a boxed release.\n\nThis visual world deliberately refuses two worn defaults: the dark charcoal-and-gold gamer showcase and sterile SaaS startup minimalism. Instead, it unites Studio Gecko's bright signal-lime mascot identity and *Bottle Sorter*'s crimson key art under one cohesive collector-craft roof built for both console platform reviewers verifying studio credibility and players discovering the game.",
+    "keyCharacteristics": [
+      "Deep gecko-forest green fascias (`#12311A`) frame the opening hero and closing contact band, bookending warm uncoated box stock (`#F6F1E5`) across the core showroom.",
+      "Crisp print-black ink borders (`#141914`, `1.5px` to `3px`) and forest-tinted drop shadows give cards, stamps, and buttons the weight of printed packaging.",
+      "Signal lime (`#6CD320`) is reserved for primary actions, live storefront stamps, and focus/selection highlights, while edition crimson (`#D9232A`) strictly frames flagship game packaging.",
+      "Expressive display headlines (`Bricolage Grotesque`), clear editorial body copy (`Work Sans`), and tabular monospace specs (`Chivo Mono`) separate narrative copy from technical metadata.",
+      "Honest visual hierarchy distinguishes confirmed storefront targets (solid borders, lime stamps) from in-development console work (dashed borders, recessed neutral fill)."
+    ],
+    "rules": [
+      {
+        "name": "The Forest-and-Stock Sandwich Rule",
+        "body": "Every page opens on a full-bleed Gecko Forest (`#12311A`) fascia bounded by a `3px` `#141914` rule, conducts its showcase and specification work on warm Uncoated Box Stock (`#F6F1E5`) and Ledger Kraft (`#ECE5D5`), and closes on a matching Gecko Forest contact band and Pine Shadow (`#0B2111`) footer. Never invert the middle showcase to dark mode or let warm stock bleed into the top navigation fascia.",
+        "section": "colors"
+      },
+      {
+        "name": "The Edition Crimson Containment Rule",
+        "body": "Edition Crimson (`#D9232A`) belongs strictly to the *Bottle Sorter* collector-box banner and subtle inline text-link hover states. Never use crimson for studio-level buttons, navigation chrome, or general warning banners so the studio brand remains unmistakably forest-and-lime while the game art stays framed.",
+        "section": "colors"
+      },
+      {
+        "name": "The High-Contrast Ink Rule",
+        "body": "Signal Lime (`#6CD320`) surfaces always pair with Deep Moss Ink (`#0E190B`) rather than white, and light-stock focus rings use Gecko Forest (`#12311A`) while dark-fascia focus rings switch to Signal Lime (`#6CD320`). Audit test: every interactive control passes WCAG AA text and focus contrast on its parent surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-for-Specs Rule",
+        "body": "Reserve `Chivo Mono` strictly for factual metadata—dates (`Jan 25, 2027`), identifiers (`Steam App 5373820`), direct email addresses, packaging tags, and interactive spec toggles—and always enable `tabular-nums`. Never set multi-sentence prose or hero paragraphs in monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ink-Bound Elevation Rule",
+        "body": "Every shadowed card, button, or dialog must carry an explicit `2px` or `2.5px` Print Black (`#141914`) border. Never use borderless ambient drop shadows to separate surfaces on Uncoated Box Stock.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do frame opening and closing studio bands in Gecko Forest (`#12311A`) and core showroom sections in Uncoated Box Stock (`#F6F1E5`) or Ledger Kraft (`#ECE5D5`) separated by `2.5px`–`3px` Print Black (`#141914`) rules.",
+      "Do pair Signal Lime (`#6CD320`) buttons and live stamps exclusively with Deep Moss Ink (`#0E190B`) text and `2px`–`2.5px` `#141914` borders.",
+      "Do use `Chivo Mono` with `tabular-nums` for release dates, Steam App IDs, email CTAs, tags, and technical specification values.",
+      "Do mark unshipped or in-development platform targets with dashed `#141914` borders (`.stamp-dev`, `.platform-row-dev`) so confirmed storefronts remain visually distinct from work in progress.",
+      "Do honor `prefers-reduced-motion: reduce` by removing hover/modal transforms and pausing autoplay media, and preserve `2px solid CanvasText` borders under `forced-colors: active`."
+    ],
+    "donts": [
+      "Don't fall back to dark charcoal-and-gold gamer palettes, neon outer glows, or borderless grey-shadow SaaS cards on Uncoated Box Stock.",
+      "Don't place white text on Signal Lime (`#6CD320`) or Electric Lime (`#7DE334`) surfaces.",
+      "Don't spread Edition Crimson (`#D9232A`) onto studio-level navigation, primary buttons, or general UI badges outside game edition framing and text-link hover accents.",
+      "Don't set multi-sentence narrative copy in `Chivo Mono` or replace `Bricolage Grotesque` headings with generic neutral sans-serif fonts.",
+      "Don't imply unconfirmed console certifications or platform partner badges with solid Signal Lime stamps; keep console readiness honest and dashed until confirmed."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "41ce2b4e4883c4c877b13b9bbdd0844f5b0add20a0aab9253ccbc0cd186ec3b4"
+  }
+}
